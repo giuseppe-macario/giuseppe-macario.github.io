@@ -1,0 +1,49 @@
+# Impostazioni e dati comuni a tutte le lingue.
+# I testi di ogni lingua sono in index.md (inglese), it.md e es.md.
+# I progetti sono in _data/projects.yml.
+# I link ai profili sono in sameAs.txt, un URL per riga.
+
+url: https://giuseppe-macario.github.io
+name: Giuseppe Macario
+email: macario@alum.mit.edu
+twitter: "@gius_macario"
+# Foto del profilo: l'avatar GitHub, senza parametro di dimensione
+photo: https://avatars.githubusercontent.com/u/141560720?v=4
+
+# Datore di lavoro, mostrato accanto al titolo con il suo logo.
+# logo e logo_dark sono il logo per il tema chiaro e per quello scuro
+# (Simple Icons; senza colore nell'indirizzo usa quello ufficiale del marchio, con il tema scuro è bianco).
+employer:
+  name: Maserati Panamá
+  url: https://www.maserati.com.pa
+  logo: https://cdn.simpleicons.org/maserati
+  logo_dark: https://cdn.simpleicons.org/maserati/ffffff
+
+# Lingue, nell'ordine in cui appaiono nel menu
+languages:
+  - { code: en, name: English, locale: en_US, path: / }
+  - { code: it, name: Italiano, locale: it_IT, path: /it/ }
+  - { code: es, name: Español, locale: es_ES, path: /es/ }
+
+# Nomi dei link di sameAs.txt. Il nome si ricava dal dominio con l'iniziale
+# maiuscola (www.fidal.it -> Fidal): qui servono solo le eccezioni.
+# La chiave è il nome del dominio (github) o l'host intero (scholar.google.com).
+link_names:
+  github: GitHub
+  linkedin: LinkedIn
+  youtube: YouTube
+  imdb: IMDb
+
+# Impostazioni tecniche di Jekyll
+theme: null         # niente tema predefinito di GitHub: lo stile è in assets/site.css
+includes_dir: "."   # permette al layout di leggere sameAs.txt dalla cartella principale
+exclude: [sameAs.txt]
+
+# Genera sitemap.xml in automatico
+plugins:
+  - jekyll-sitemap
+
+# Esclude dalla sitemap il file di verifica di Google
+defaults:
+  - scope: { path: google7c69c64c316826b9.html }
+    values: { sitemap: false }

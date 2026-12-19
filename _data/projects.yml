@@ -1,0 +1,24 @@
+# Progetti: per aggiungerne uno, creare un nuovo blocco.
+# docs è la documentazione, source il codice; en, it ed es sono le descrizioni.
+
+- name: CodecLab
+  language: Swift
+  docs: https://giuseppe-macario.github.io/CodecLab/documentation/codeclab/
+  source: https://github.com/giuseppe-macario/CodecLab
+  en: >-
+    A lab for the Mac that encodes video in H.264 and HEVC, measures encoding quality (VMAF, PSNR, SSIM, BD-rate) and explains the results in a report.
+  it: >-
+    Un laboratorio per Mac che codifica i video in H.264 e HEVC, misura la qualità delle codifiche (VMAF, PSNR, SSIM, BD-rate) e spiega i risultati in una relazione.
+  es: >-
+    Un laboratorio para Mac que codifica vídeo en H.264 y HEVC, mide la calidad de las codificaciones (VMAF, PSNR, SSIM, BD-rate) y explica los resultados en un informe.
+
+- name: TrainingDistribuito
+  language: Python
+  docs: https://giuseppe-macario.github.io/TrainingDistribuito/
+  source: https://github.com/giuseppe-macario/TrainingDistribuito
+  en: >-
+    Distributed training of a BiLSTM for named entity recognition (CoNLL-2003, PyTorch): synchronous and asynchronous parameter server and all-reduce, in local and Docker versions.
+  it: >-
+    Training distribuito di una BiLSTM per la Named Entity Recognition (CoNLL-2003, PyTorch): parameter server sincrono e asincrono e all-reduce, in versione locale e Docker.
+  es: >-
+    Entrenamiento distribuido de una BiLSTM para el reconocimiento de entidades nombradas (CoNLL-2003, PyTorch): parameter server síncrono y asíncrono y all-reduce, en versión local y Docker.
