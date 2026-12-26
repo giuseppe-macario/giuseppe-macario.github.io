@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://giuseppe-macario.github.io/sitemap.xml
+Sitemap: https://giuseppe-macario.github.io/CodecLab/sitemap.xml
+Sitemap: https://giuseppe-macario.github.io/TrainingDistribuito/sitemap.xml

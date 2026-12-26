@@ -1,0 +1,66 @@
+/* Giuseppe Macario – stile del sito */
+
+/* Base */
+:root{--bg:#fbfbfa;--fg:#1c1d1f;--muted:#5d6066;--line:#e3e3e0;--card:#fff;--accent:#a31f34;--halo:rgba(163,31,52,.09)}
+@media (prefers-color-scheme:dark){:root{--bg:#141517;--fg:#ececea;--muted:#a3a6ab;--line:#2c2e32;--card:#1b1c1f;--accent:#e2566b;--halo:rgba(226,86,107,.15)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+header{padding:56px 0 32px;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{font-size:2.4rem;line-height:1.15;margin:0;letter-spacing:-.02em}
+.job-title{margin:.4rem 0 0;color:var(--muted);font-size:1.1rem}
+/* Datore di lavoro accanto al titolo, con il logo allineato al testo */
+.employer{white-space:nowrap}
+.employer img{width:1.05em;height:1.05em;vertical-align:-.17em}
+nav.lang ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+nav.lang a{display:block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;text-decoration:none;color:var(--muted)}
+nav.lang a[aria-current="page"]{color:var(--fg);border-color:var(--fg)}
+main section{padding:36px 0;border-bottom:1px solid var(--line)}
+h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 18px}
+.intro{font-size:1.2rem;margin:0}
+.lead{margin:0 0 20px;color:var(--muted)}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:0}
+.areas div,.projects li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.areas dt{font-weight:600;margin-bottom:4px}
+.areas dd{margin:0;color:var(--muted);font-size:.93rem}
+.projects{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.projects h3{margin:0;font-size:1.1rem}
+.projects h3 a{color:inherit}
+.projects .tag{font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:2px;font-weight:400}
+.projects p{margin:6px 0 8px;color:var(--muted)}
+.projects .links a{margin-right:16px;font-size:.93rem}
+.projects .note{color:var(--muted);font-size:.85rem}
+main section:last-child{border-bottom:0}
+
+/* Link ai profili social, sotto l'email */
+.social{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0;padding:0}
+/* L'icona fa da maschera, così prende il colore del link nel tema chiaro e in quello scuro */
+.social .icon{display:inline-block;width:1.1em;height:1.1em;margin-right:.4em;vertical-align:-.18em;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+
+/* Foto nella sezione Profilo, accanto al testo */
+.bio{display:flex;align-items:center;gap:24px}
+.photo{flex:none;width:128px;height:128px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:var(--card)}
+@media (max-width:600px){.bio{flex-direction:column;align-items:flex-start;gap:16px}.photo{width:96px;height:96px}}
+
+/* Alone tenue in alto */
+body{position:relative}
+body::after{content:"";position:absolute;top:0;left:0;right:0;height:620px;z-index:-1;pointer-events:none;background:radial-gradient(38% 70% at 16% 0,var(--halo),transparent 70%)}
+
+/* Linea sotto il nome: si disegna all'apertura, salvo "riduci movimento" */
+.top>div:first-child{flex:auto}
+h1{position:relative}
+header h1::after{content:"";position:absolute;left:0;bottom:-.12em;width:100%;height:3px;border-radius:2px;background:var(--accent);transform-origin:left}
+@media (prefers-reduced-motion:no-preference){
+@keyframes line-draw{from{transform:scaleX(0)}}
+header h1::after{animation:line-draw 3s 1s cubic-bezier(.6,0,.2,1) both}
+}
+
+/* Pulsante "Non premere qui" (compare solo con JavaScript), sotto il menu delle lingue */
+.hdr-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.nopress{font:inherit;font-size:.85rem;color:var(--muted);background:none;border:1px dashed var(--accent);border-radius:999px;padding:4px 12px;cursor:pointer}
+.nopress:hover,.nopress:focus-visible{color:var(--accent);border-style:solid}
+.nopress:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media (max-width:600px){.hdr-side{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start}}

@@ -1,0 +1,10 @@
+| Nome | URL | Icona |
+| --- | --- | --- |
+| GitHub | https://github.com/giuseppe-macario | https://fontawesome.com/icons/brands/solid/github |
+| LinkedIn | https://it.linkedin.com/in/giuseppe-macario-a3a870319/ | https://fontawesome.com/icons/brands/solid/linkedin |
+| X | https://x.com/gius_macario | https://fontawesome.com/icons/brands/solid/x-twitter |
+| Instagram | https://www.instagram.com/giuseppe.macario.81 | https://fontawesome.com/icons/brands/solid/instagram |
+| Threads | https://www.threads.com/@giuseppe.macario.81 | https://fontawesome.com/icons/brands/solid/threads |
+| FIDAL | https://www.fidal.it/atleta/Giuseppe-Macario/f6yRkpWnbGs%3D | https://fontawesome.com/icons/classic/solid/person-running |
+| dblp | https://dblp.org/pid/375/2053 | https://simpleicons.org/?q=dblp&slug=dblp |
+| SoundCloud | https://soundcloud.com/giuseppe-macario | https://fontawesome.com/icons/brands/solid/soundcloud |

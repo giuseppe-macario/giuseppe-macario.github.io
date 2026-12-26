@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 – Giuseppe Macario</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<main class="wrap" style="padding:80px 24px">
+<h1>404</h1>
+<p>Page not found · <span lang="it">Pagina non trovata</span> · <span lang="es">Página no encontrada</span></p>
+<p class="lang"><a href="/" hreflang="en">English</a> · <a href="/it/" hreflang="it" lang="it">Italiano</a> · <a href="/es/" hreflang="es" lang="es">Español</a></p>
+<script>
+/* Ricorda la lingua scelta, come il menu delle altre pagine */
+document.querySelector("p.lang").addEventListener("click",function(e){
+var a=e.target.closest("a[hreflang]");
+if(a)try{localStorage.setItem("site-lang",a.hreflang)}catch(x){}
+});
+</script>
+</main>
+</body>
+</html>
