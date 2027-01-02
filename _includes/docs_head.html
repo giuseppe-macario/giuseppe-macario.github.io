@@ -1,0 +1,114 @@
+{%- comment -%}
+L'inizio delle pagine di documentazione, comune a CodecLab e TrainingDistribuito.
+project: nome del progetto; css: il foglio di stile; software: i suoi dati strutturati nella pagina principale, in JSON.
+prefix: testo prima della descrizione, facoltativo.
+kind: il genere di pagina (classe, modulo...), nel titolo tra parentesi: lo distingue nelle tre lingue.
+Il titolo della pagina principale è completato da subtitle, nel front matter.
+La descrizione è quella del front matter o, se non c'è, il primo paragrafo della pagina.
+Gli indirizzi nelle altre lingue si ricavano da quello della pagina.
+{%- endcomment -%}
+{%- assign lang = site.languages | where: "code", page.lang | first -%}
+{%- assign here = "/" | append: page.lang | append: "/" -%}
+{%- assign base = "/" | append: include.project | append: here -%}
+{%- assign page_url = site.url | append: page.url -%}
+{%- assign default_url = site.url | append: page.url | replace_first: here, "/en/" -%}
+{%- assign description = page.description -%}
+{%- unless description -%}
+{%- assign description = content | split: "</p>" | first | strip_html | strip | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&amp;", "&" | prepend: include.prefix -%}
+{%- endunless -%}
+{%- assign title = page.title -%}
+{%- if page.url == base -%}
+{%- assign title = page.title | append: " – " | append: page.subtitle -%}
+{%- else -%}
+{%- assign kind = include.kind | downcase -%}
+{%- assign title = page.title | append: " (" | append: kind | append: ") – " | append: include.project -%}
+{%- endif -%}
+{%- capture author %}{"@type": "Person", "@id": "{{ site.url }}/#person", "name": {{ site.name | jsonify }}, "url": "{{ site.url }}/"}{% endcapture -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title | escape }}</title>
+<meta name="description" content="{{ description | escape }}">
+<meta name="author" content="{{ site.name }}">
+<link rel="canonical" href="{{ page_url }}">
+{% for l in site.languages %}{% assign other = "/" | append: l.code | append: "/" -%}
+<link rel="alternate" hreflang="{{ l.code }}" href="{{ site.url }}{{ page.url | replace_first: here, other }}">
+{% endfor -%}
+<link rel="alternate" hreflang="x-default" href="{{ default_url }}">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/{{ include.css }}">
+{% if page.lang == "en" -%}
+<script>
+/* Nelle pagine inglesi: apre la stessa pagina nella lingua scelta dal menu o, se non c'è, in quella del
+   browser. Le pagine italiane e spagnole restano ferme: Google visita il sito con un browser in inglese
+   e, se rimandassero all'inglese, non potrebbe leggerle. */
+(function(){
+var known={ {%- for l in site.languages %}{{ l.code }}:1{% unless forloop.last %},{% endunless %}{% endfor -%} },lang=null;
+try{lang=localStorage.getItem("site-lang")}catch(e){if(document.referrer.indexOf(location.origin+"/")===0)return}
+var prefs=[lang||""].concat(navigator.languages||[navigator.language||""]);
+for(var i=0;i<prefs.length;i++){
+var c=prefs[i].toLowerCase().split("-")[0];
+if(known[c]){if(c!=="en")location.replace(location.pathname.replace("/en/","/"+c+"/")+location.search+location.hash);return}
+}
+})();
+</script>
+{% endif -%}
+{% if include.css == "docc.css" -%}
+<script>try{document.documentElement.dataset.scheme=localStorage.getItem("docs-scheme")||"auto"}catch(e){}</script>
+{% endif -%}
+<script src="/assets/docs.js" defer></script>
+<meta property="og:type" content="{% if page.url == base %}website{% else %}article{% endif %}">
+<meta property="og:title" content="{{ title | escape }}">
+<meta property="og:description" content="{{ description | escape }}">
+<meta property="og:url" content="{{ page_url }}">
+<meta property="og:locale" content="{{ lang.locale }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="{{ site.twitter }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {%- if page.url == base %}
+    {
+      {{ include.software }},
+      "@id": "{{ site.url }}/{{ include.project }}/#software",
+      "name": "{{ include.project }}",
+      "url": {{ page_url | jsonify }},
+      "author": {{ author }},
+      "description": {{ description | jsonify }},
+      "inLanguage": "{{ page.lang }}",
+      "license": "https://github.com/giuseppe-macario/{{ include.project }}/blob/main/LICENSE"
+    },
+    {%- else %}
+    {
+      "@type": ["TechArticle", "Article"],
+      "headline": {{ title | jsonify }},
+      "description": {{ description | jsonify }},
+      "url": {{ page_url | jsonify }},
+      "inLanguage": "{{ page.lang }}",
+      "author": {{ author }},
+      "isPartOf": {
+        "@type": "{{ include.type }}",
+        "@id": "{{ site.url }}/{{ include.project }}/#software",
+        "name": "{{ include.project }}",
+        "url": "{{ site.url }}{{ base }}",
+        "author": {{ author }}
+      }
+    },
+    {%- endif %}
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": {{ site.name | jsonify }}, "item": "{{ site.url }}{{ lang.path }}"},
+        {"@type": "ListItem", "position": 2, "name": "{{ include.project }}", "item": "{{ site.url }}{{ base }}"}
+        {%- if page.url != base %},
+        {"@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": {{ page_url | jsonify }}}
+        {%- endif %}
+      ]
+    }
+  ]
+}
+</script>
+</head>

@@ -1,0 +1,53 @@
+{%- comment -%}
+Le pagine di TrainingDistribuito, con l'aspetto di pdoc: barra laterale con ricerca e indice, contenuto a destra.
+Il logo nella pagina principale è quello di pdoc (https://pdoc.dev), con licenza MIT-0.
+Il codice del modulo su GitHub (source) si ricava dal titolo; non c'è nella pagina principale.
+{%- endcomment -%}
+{%- assign ui = site.data.ui[page.lang] -%}
+{%- assign root = "/TrainingDistribuito/" | append: page.lang | append: "/" -%}
+{%- if page.url != root -%}
+{%- assign source = "https://github.com/giuseppe-macario/TrainingDistribuito/blob/main/" | append: page.title | append: ".py" -%}
+{%- assign prefix = ui.module_of | replace: "{}", page.title -%}
+{%- endif -%}
+{%- assign entries = '<h2><a id="' -%}
+{%- assign intro = content | split: entries | first -%}
+{%- capture software %}"@type": "SoftwareSourceCode",
+      "codeRepository": "https://github.com/giuseppe-macario/TrainingDistribuito",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "PyTorch",
+      "keywords": [{% for k in ui.td_keywords %}{{ k | jsonify }}, {% endfor %}"parameter server", "all-reduce", "NER", "BiLSTM", "CoNLL-2003", "PyTorch", "Docker"]{% endcapture -%}
+{%- capture search %}<input type="search" id="search" data-index="{{ root }}search.json" data-title="{{ ui.search_results }}" placeholder="{% if source %}{{ ui.search }}{% else %}{{ ui.search_all }}{% endif %}" aria-label="{{ ui.search_all }}" autocomplete="off" spellcheck="false">{% endcapture -%}
+{% include docs_head.html project="TrainingDistribuito" css="pdoc.css" type="SoftwareSourceCode" software=software prefix=prefix kind=ui.module %}
+<body>
+<a class="skip" href="#doc-content">{{ ui.skip }}</a>
+<nav id="navigator" aria-label="{{ ui.navigator }}">
+<button type="button" id="nav-toggle" aria-controls="menu" aria-expanded="false" aria-label="{{ ui.menu }}"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"/></svg></button>
+<div id="menu">
+{% if source -%}
+<a class="button" href="{{ root }}"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-8a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2M14.500 8h-10M7.500 5l-3 3 3 3"/></svg> {{ ui.module_index }}</a>
+{{ search }}
+{% for m in site.data.trainingdistribuito %}{% if m.name == page.title and m.members.size > 0 -%}
+<h2>{{ ui.api }}</h2>
+<ul class="members">
+{%- for i in m.members %}<li><a class="{{ i.kind }}" href="#{{ i.id }}">{{ i.name }}</a>{% if i.members.size > 0 %}<ul>{% for c in i.members %}<li><a class="{{ c.kind }}" href="#{{ c.id }}">{{ c.name }}</a></li>{% endfor %}</ul>{% endif %}</li>{% endfor -%}
+</ul>
+{% endif %}{% endfor -%}
+{% else -%}
+<h2>{{ ui.modules }}</h2>
+<ul>{% for m in site.data.trainingdistribuito %}<li><a href="{{ root }}{{ m.name }}.html">{{ m.name }}</a></li>{% endfor %}</ul>
+{% endif -%}
+<footer>{% include docs_copyright.html project="TrainingDistribuito" %}{% include docs_languages.html label=ui.language %}</footer>
+</div>
+</nav>
+{% unless source %}<header><a href="https://pdoc.dev"><img src="/assets/pdoc-logo.svg" alt="pdoc" width="141" height="75"></a>{{ search }}</header>
+{% endunless -%}
+<main id="doc-content">
+<h1>{{ page.title }}</h1>
+{{ intro }}
+{%- if source %}<p class="source"><a href="{{ source }}">{{ ui.view_source }}<span class="hidden"> – {{ page.title }}.py</span></a></p>{% endif %}
+{{ content | remove_first: intro }}
+</main>
+<p class="hidden" role="status" data-one="{{ ui.result }}" data-many="{{ ui.results }}"></p>
+{% include statcounter.html %}
+</body>
+</html>

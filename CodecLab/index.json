@@ -1,0 +1,11 @@
+---
+# I membri di ogni tipo per il filtro della barra laterale, da _data/codeclab.json
+layout: null
+permalink: /CodecLab/index.json
+---
+{
+{%- for topic in site.data.codeclab %}{% for t in topic.types %}{% if t.members.size > 0 -%}
+{{ separator }}{{ t.name | jsonify }}:[{% for m in t.members %}{{ m | slice: 0, 3 | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]
+{%- assign separator = "," -%}
+{%- endif %}{% endfor %}{% endfor -%}
+}

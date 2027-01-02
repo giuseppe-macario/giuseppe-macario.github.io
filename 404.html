@@ -1,0 +1,47 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 – Giuseppe Macario</title>
+<meta name="robots" content="noindex">
+<script>
+/* Documentazione senza lingua nell'indirizzo, come /CodecLab/documentation/codeclab/jobqueue/pause()/ o
+   /TrainingDistribuito/dati.html: apre la stessa pagina nella lingua del visitatore o, se non c'è, in inglese */
+(function(){
+var m=/^\/(CodecLab|TrainingDistribuito)\/(?!(?:{{ site.languages | map: "code" | join: "|" }})\/)(?:documentation(?:\/codeclab)?(?:\/|$))?(.*)$/i.exec(location.pathname);
+if(!m)return;
+var known={ {%- for l in site.languages %}{{ l.code }}:1{% unless forloop.last %},{% endunless %}{% endfor -%} },lang=null;
+try{lang=localStorage.getItem("site-lang")}catch(e){}
+var prefs=[lang||""].concat(navigator.languages||[navigator.language||""]);
+lang="en";
+for(var i=0;i<prefs.length;i++){var c=prefs[i].toLowerCase().split("-")[0];if(known[c]){lang=c;break}}
+var page=m[2],hash=location.hash;
+if(m[1]==="CodecLab"&&page){
+var p=/^([^\/]+)\/?(.*?)\/?$/.exec(page.toLowerCase());
+if(!p)return;
+page=p[1]+"/";if(p[2])hash="#"+p[2]; /* i membri sono sezioni della pagina del tipo */
+}
+location.replace("/"+m[1]+"/"+lang+"/"+page+hash);
+})();
+</script>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<main class="wrap" style="padding:80px 24px">
+<h1>404</h1>
+<p>Page not found · <span lang="it">Pagina non trovata</span> · <span lang="es">Página no encontrada</span></p>
+<p class="lang">{% for l in site.languages %}<a href="{{ l.path }}" hreflang="{{ l.code }}" lang="{{ l.code }}">{{ l.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+<script>
+/* Ricorda la lingua scelta, come il menu delle altre pagine */
+document.querySelector("p.lang").addEventListener("click",function(e){
+var a=e.target.closest("a[hreflang]");
+if(a)try{localStorage.setItem("site-lang",a.hreflang)}catch(x){}
+});
+</script>
+</main>
+</body>
+</html>

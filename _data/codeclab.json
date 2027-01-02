@@ -1,0 +1,5717 @@
+[
+ {
+  "name": {
+   "en": "The app and its state",
+   "it": "L'app e il suo stato",
+   "es": "La app y su estado"
+  },
+  "types": [
+   {
+    "name": "CodecLabApp",
+    "slug": "codeclabapp",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var body: some Scene",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "ContentView",
+    "slug": "contentview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "ContentSection",
+    "slug": "contentsection",
+    "letter": "E",
+    "members": [
+     [
+      "C",
+      "case library",
+      "library",
+      "case"
+     ],
+     [
+      "C",
+      "case experiments",
+      "experiments",
+      "case"
+     ],
+     [
+      "C",
+      "case analysis",
+      "analysis",
+      "case"
+     ],
+     [
+      "C",
+      "case audio",
+      "audio",
+      "case"
+     ],
+     [
+      "C",
+      "case search",
+      "search",
+      "case"
+     ],
+     [
+      "C",
+      "case report",
+      "report",
+      "case"
+     ],
+     [
+      "C",
+      "case system",
+      "system",
+      "case"
+     ]
+    ]
+   },
+   {
+    "name": "AppViewModel",
+    "slug": "appviewmodel",
+    "letter": "C",
+    "members": [
+     [
+      "M",
+      "init(services:storageDirectory:partialFileJournal:observesApplication:)",
+      "init(services:storagedirectory:partialfilejournal:observesapplication:)",
+      "init"
+     ],
+     [
+      "P",
+      "let tools",
+      "tools",
+      "prop"
+     ],
+     [
+      "P",
+      "let library: LibraryStore",
+      "library",
+      "prop"
+     ],
+     [
+      "P",
+      "let records: ExperimentRecords",
+      "records",
+      "prop"
+     ],
+     [
+      "P",
+      "let jobs",
+      "jobs",
+      "prop"
+     ],
+     [
+      "P",
+      "var libraryItems: [MediaLibraryItem]",
+      "libraryitems",
+      "prop"
+     ],
+     [
+      "P",
+      "var experiments: [EncodingExperiment]",
+      "experiments",
+      "prop"
+     ],
+     [
+      "P",
+      "var qualityAnalysisResults: [VideoQualityAnalysisResult]",
+      "qualityanalysisresults",
+      "prop"
+     ],
+     [
+      "P",
+      "var audioExperiments: [AudioExperiment]",
+      "audioexperiments",
+      "prop"
+     ],
+     [
+      "P",
+      "var inspectedItemID: UUID?",
+      "inspecteditemid",
+      "prop"
+     ],
+     [
+      "P",
+      "var inspectedURL: URL?",
+      "inspectedurl",
+      "prop"
+     ],
+     [
+      "P",
+      "var probeDocument: FFprobeDocument?",
+      "probedocument",
+      "prop"
+     ],
+     [
+      "P",
+      "var isInspectingMedia",
+      "isinspectingmedia",
+      "prop"
+     ],
+     [
+      "P",
+      "var sourceAnalysisResult: SourceAnalysisResult?",
+      "sourceanalysisresult",
+      "prop"
+     ],
+     [
+      "P",
+      "var complexityMeasurement: ComplexityMeasurement?",
+      "complexitymeasurement",
+      "prop"
+     ],
+     [
+      "P",
+      "var isAnalyzingSource: Bool",
+      "isanalyzingsource",
+      "prop"
+     ],
+     [
+      "P",
+      "var sourceAnalysisJob: ActiveJob?",
+      "sourceanalysisjob",
+      "prop"
+     ],
+     [
+      "P",
+      "var isEstimatingComplexity: Bool",
+      "isestimatingcomplexity",
+      "prop"
+     ],
+     [
+      "P",
+      "var focusedSourceID: UUID?",
+      "focusedsourceid",
+      "prop"
+     ],
+     [
+      "P",
+      "var isFileImporterPresented",
+      "isfileimporterpresented",
+      "prop"
+     ],
+     [
+      "P",
+      "var canAddFiles: Bool",
+      "canaddfiles",
+      "prop"
+     ],
+     [
+      "P",
+      "var searchText",
+      "searchtext",
+      "prop"
+     ],
+     [
+      "P",
+      "var searchFilter: ExperimentSearchFilter?",
+      "searchfilter",
+      "prop"
+     ],
+     [
+      "P",
+      "var searchWasRewritten",
+      "searchwasrewritten",
+      "prop"
+     ],
+     [
+      "P",
+      "var experimentsMissingSource: Set<UUID>",
+      "experimentsmissingsource",
+      "prop"
+     ],
+     [
+      "P",
+      "var experimentsMissingOutput: Set<UUID>",
+      "experimentsmissingoutput",
+      "prop"
+     ],
+     [
+      "P",
+      "var errorMessage: String?",
+      "errormessage",
+      "prop"
+     ],
+     [
+      "M",
+      "func checkTools()",
+      "checktools()",
+      "func"
+     ],
+     [
+      "M",
+      "func inspectMedia(at:)",
+      "inspectmedia(at:)",
+      "func"
+     ],
+     [
+      "M",
+      "func analyzeSource()",
+      "analyzesource()",
+      "func"
+     ],
+     [
+      "M",
+      "func bitrateAnalysis(of:streams:)",
+      "bitrateanalysis(of:streams:)",
+      "func"
+     ],
+     [
+      "M",
+      "func openLibraryItem(_:)",
+      "openlibraryitem(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func dependents(ofLibraryItem:)",
+      "dependents(oflibraryitem:)",
+      "func"
+     ],
+     [
+      "M",
+      "func removeFromLibrary(id:)",
+      "removefromlibrary(id:)",
+      "func"
+     ],
+     [
+      "M",
+      "func probeLibraryItem(_:)",
+      "probelibraryitem(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func fileFingerprint(of:)",
+      "filefingerprint(of:)",
+      "func"
+     ],
+     [
+      "M",
+      "func refreshFileAvailability()",
+      "refreshfileavailability()",
+      "func"
+     ],
+     [
+      "M",
+      "func missingFilesDescription(for:)",
+      "missingfilesdescription(for:)",
+      "func"
+     ],
+     [
+      "M",
+      "func createExperiment(sourceID:settings:)",
+      "createexperiment(sourceid:settings:)",
+      "func"
+     ],
+     [
+      "M",
+      "func enqueueEncoding(experimentID:outputURL:)",
+      "enqueueencoding(experimentid:outputurl:)",
+      "func"
+     ],
+     [
+      "M",
+      "func enqueueQualityAnalysis(experimentID:)",
+      "enqueuequalityanalysis(experimentid:)",
+      "func"
+     ],
+     [
+      "M",
+      "func createComparisonSeries(sourceID:base:outputFolder:)",
+      "createcomparisonseries(sourceid:base:outputfolder:)",
+      "func"
+     ],
+     [
+      "M",
+      "func seriesMembers(of:)",
+      "seriesmembers(of:)",
+      "func"
+     ],
+     [
+      "M",
+      "func removeExperiments(ids:)",
+      "removeexperiments(ids:)",
+      "func"
+     ],
+     [
+      "M",
+      "func latestQualityAnalysis(for:)",
+      "latestqualityanalysis(for:)",
+      "func"
+     ],
+     [
+      "M",
+      "func framesPerSecond(of:)",
+      "framespersecond(of:)",
+      "func"
+     ],
+     [
+      "M",
+      "func frameDetails(for:)",
+      "framedetails(for:)",
+      "func"
+     ],
+     [
+      "M",
+      "func audioOutputURL(of:)",
+      "audiooutputurl(of:)",
+      "func"
+     ],
+     [
+      "M",
+      "func audioSourceURL(of:)",
+      "audiosourceurl(of:)",
+      "func"
+     ],
+     [
+      "M",
+      "func frameImages(for:index:)",
+      "frameimages(for:index:)",
+      "func"
+     ],
+     [
+      "M",
+      "func removeQualityAnalysisResult(id:)",
+      "removequalityanalysisresult(id:)",
+      "func"
+     ],
+     [
+      "M",
+      "func createAudioSeries(sourceID:clip:outputFolder:)",
+      "createaudioseries(sourceid:clip:outputfolder:)",
+      "func"
+     ],
+     [
+      "M",
+      "func removeAudioExperiments(ids:)",
+      "removeaudioexperiments(ids:)",
+      "func"
+     ],
+     [
+      "M",
+      "func dismissError()",
+      "dismisserror()",
+      "func"
+     ],
+     [
+      "M",
+      "func report(_:context:)",
+      "report(_:context:)",
+      "func"
+     ],
+     [
+      "S",
+      "LibraryItemDependents",
+      "libraryitemdependents",
+      "struct"
+     ],
+     [
+      "P",
+      "var videoExperiments",
+      "libraryitemdependents/videoexperiments",
+      "prop"
+     ],
+     [
+      "P",
+      "var audioExperiments",
+      "libraryitemdependents/audioexperiments",
+      "prop"
+     ],
+     [
+      "P",
+      "var analyses",
+      "libraryitemdependents/analyses",
+      "prop"
+     ],
+     [
+      "P",
+      "var isEmpty: Bool",
+      "libraryitemdependents/isempty",
+      "prop"
+     ],
+     [
+      "P",
+      "var description: String",
+      "libraryitemdependents/description",
+      "prop"
+     ],
+     [
+      "S",
+      "FrameDetails",
+      "framedetails",
+      "struct"
+     ],
+     [
+      "P",
+      "let frames: AnalysisFrameData?",
+      "framedetails/frames",
+      "prop"
+     ],
+     [
+      "P",
+      "let quantization: [FrameQuantizationSample]",
+      "framedetails/quantization",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "ToolStatus",
+    "slug": "toolstatus",
+    "letter": "C",
+    "members": [
+     [
+      "P",
+      "var ffmpegVersion: String?",
+      "ffmpegversion",
+      "prop"
+     ],
+     [
+      "P",
+      "var ffprobeVersion: String?",
+      "ffprobeversion",
+      "prop"
+     ],
+     [
+      "P",
+      "var isH264HardwareEncoderAvailable: Bool?",
+      "ish264hardwareencoderavailable",
+      "prop"
+     ],
+     [
+      "P",
+      "var isHEVCHardwareEncoderAvailable: Bool?",
+      "ishevchardwareencoderavailable",
+      "prop"
+     ],
+     [
+      "P",
+      "var isLibVMAFAvailable: Bool?",
+      "islibvmafavailable",
+      "prop"
+     ],
+     [
+      "P",
+      "var isAppleAACAvailable: Bool?",
+      "isappleaacavailable",
+      "prop"
+     ],
+     [
+      "P",
+      "var details: [String: String]",
+      "details",
+      "prop"
+     ],
+     [
+      "P",
+      "var isChecking",
+      "ischecking",
+      "prop"
+     ],
+     [
+      "P",
+      "var hasChecked",
+      "haschecked",
+      "prop"
+     ],
+     [
+      "P",
+      "var areToolsAvailable: Bool",
+      "aretoolsavailable",
+      "prop"
+     ],
+     [
+      "M",
+      "func check(using:)",
+      "check(using:)",
+      "func"
+     ]
+    ]
+   },
+   {
+    "name": "LibraryStore",
+    "slug": "librarystore",
+    "letter": "C",
+    "members": [
+     [
+      "M",
+      "init(directory:)",
+      "init(directory:)",
+      "init"
+     ],
+     [
+      "P",
+      "var items: [MediaLibraryItem]",
+      "items",
+      "prop"
+     ],
+     [
+      "P",
+      "let store: JSONStore<MediaLibraryItem>",
+      "store",
+      "prop"
+     ],
+     [
+      "M",
+      "func load()",
+      "load()",
+      "func"
+     ],
+     [
+      "M",
+      "func item(_:)",
+      "item(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func save(_:)",
+      "save(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func adopt(_:)",
+      "adopt(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func update(_:_:)",
+      "update(_:_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func add(_:document:)",
+      "add(_:document:)",
+      "func"
+     ],
+     [
+      "M",
+      "func url(for:)",
+      "url(for:)",
+      "func"
+     ],
+     [
+      "M",
+      "func reachableURLs()",
+      "reachableurls()",
+      "func"
+     ]
+    ]
+   },
+   {
+    "name": "ExperimentRecords",
+    "slug": "experimentrecords",
+    "letter": "C",
+    "members": [
+     [
+      "M",
+      "init(directory:library:)",
+      "init(directory:library:)",
+      "init"
+     ],
+     [
+      "P",
+      "var experiments: [EncodingExperiment]",
+      "experiments",
+      "prop"
+     ],
+     [
+      "P",
+      "var analyses: [VideoQualityAnalysisResult]",
+      "analyses",
+      "prop"
+     ],
+     [
+      "P",
+      "var audioExperiments: [AudioExperiment]",
+      "audioexperiments",
+      "prop"
+     ],
+     [
+      "P",
+      "let experimentStore: JSONStore<EncodingExperiment>",
+      "experimentstore",
+      "prop"
+     ],
+     [
+      "P",
+      "let analysisStore: JSONStore<VideoQualityAnalysisResult>",
+      "analysisstore",
+      "prop"
+     ],
+     [
+      "P",
+      "let audioStore: JSONStore<AudioExperiment>",
+      "audiostore",
+      "prop"
+     ],
+     [
+      "P",
+      "let frameData: FrameDataStore",
+      "framedata",
+      "prop"
+     ],
+     [
+      "P",
+      "var canRecordEncodings: Bool",
+      "canrecordencodings",
+      "prop"
+     ],
+     [
+      "P",
+      "var canRecordAudioEncodings: Bool",
+      "canrecordaudioencodings",
+      "prop"
+     ],
+     [
+      "M",
+      "func load()",
+      "load()",
+      "func"
+     ],
+     [
+      "M",
+      "func experiment(_:)",
+      "experiment(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func audioExperiment(_:)",
+      "audioexperiment(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func latestAnalysis(for:)",
+      "latestanalysis(for:)",
+      "func"
+     ],
+     [
+      "M",
+      "func commit(experiments:analyses:audio:libraryItems:)",
+      "commit(experiments:analyses:audio:libraryitems:)",
+      "func"
+     ],
+     [
+      "M",
+      "func updateExperiment(_:_:)",
+      "updateexperiment(_:_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func updateAudioExperiment(_:_:)",
+      "updateaudioexperiment(_:_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func addAnalysis(_:)",
+      "addanalysis(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func recordEncoding(_:for:)",
+      "recordencoding(_:for:)",
+      "func"
+     ],
+     [
+      "M",
+      "func discardOutput(ofExperiment:)",
+      "discardoutput(ofexperiment:)",
+      "func"
+     ],
+     [
+      "M",
+      "func discardOutput(ofAudioExperiment:)",
+      "discardoutput(ofaudioexperiment:)",
+      "func"
+     ],
+     [
+      "M",
+      "func sourceURL(ofExperiment:)",
+      "sourceurl(ofexperiment:)",
+      "func"
+     ],
+     [
+      "M",
+      "func outputURL(ofExperiment:)",
+      "outputurl(ofexperiment:)",
+      "func"
+     ],
+     [
+      "M",
+      "func outputURL(ofAudioExperiment:)",
+      "outputurl(ofaudioexperiment:)",
+      "func"
+     ],
+     [
+      "M",
+      "func sourceURL(ofAudioExperiment:)",
+      "sourceurl(ofaudioexperiment:)",
+      "func"
+     ],
+     [
+      "M",
+      "func destinationConflict(_:forExperiment:reserved:)",
+      "destinationconflict(_:forexperiment:reserved:)",
+      "func"
+     ],
+     [
+      "M",
+      "func isFileInUse(_:excluding:)",
+      "isfileinuse(_:excluding:)",
+      "func"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": {
+   "en": "The job queue",
+   "it": "La coda dei lavori",
+   "es": "La cola de trabajos"
+  },
+  "types": [
+   {
+    "name": "JobQueue",
+    "slug": "jobqueue",
+    "letter": "C",
+    "members": [
+     [
+      "P",
+      "var current: ActiveJob?",
+      "current",
+      "prop"
+     ],
+     [
+      "P",
+      "var pending: [QueuedJob]",
+      "pending",
+      "prop"
+     ],
+     [
+      "P",
+      "var currentOutputURL: URL?",
+      "currentoutputurl",
+      "prop"
+     ],
+     [
+      "P",
+      "var finishedCount",
+      "finishedcount",
+      "prop"
+     ],
+     [
+      "P",
+      "var prepare: (QueuedJob) -> PreparedJob?",
+      "prepare",
+      "prop"
+     ],
+     [
+      "P",
+      "var onJobFinished: () -> Void",
+      "onjobfinished",
+      "prop"
+     ],
+     [
+      "P",
+      "var partialFileJournal: PartialFileJournal?",
+      "partialfilejournal",
+      "prop"
+     ],
+     [
+      "P",
+      "var isBusy: Bool",
+      "isbusy",
+      "prop"
+     ],
+     [
+      "P",
+      "var position: (current: Int, total: Int)?",
+      "position",
+      "prop"
+     ],
+     [
+      "P",
+      "var overallProgress: Double?",
+      "overallprogress",
+      "prop"
+     ],
+     [
+      "M",
+      "func enqueue(_:)",
+      "enqueue(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func enqueue(_:)",
+      "enqueue(_:)-2",
+      "func"
+     ],
+     [
+      "M",
+      "func remove(id:)",
+      "remove(id:)",
+      "func"
+     ],
+     [
+      "M",
+      "func removeAll(for:)",
+      "removeall(for:)",
+      "func"
+     ],
+     [
+      "M",
+      "func isRunning(_:)",
+      "isrunning(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func hasPending(_:for:)",
+      "haspending(_:for:)",
+      "func"
+     ],
+     [
+      "M",
+      "func pause()",
+      "pause()",
+      "func"
+     ],
+     [
+      "M",
+      "func resume()",
+      "resume()",
+      "func"
+     ],
+     [
+      "M",
+      "func cancel()",
+      "cancel()",
+      "func"
+     ],
+     [
+      "M",
+      "func cancelAll()",
+      "cancelall()",
+      "func"
+     ],
+     [
+      "M",
+      "func stopBeforeTermination()",
+      "stopbeforetermination()",
+      "func"
+     ]
+    ]
+   },
+   {
+    "name": "ActiveJob",
+    "slug": "activejob",
+    "letter": "C",
+    "members": [
+     [
+      "M",
+      "init(kind:subjectID:stage:isProgressDeterminate:canPause:)",
+      "init(kind:subjectid:stage:isprogressdeterminate:canpause:)",
+      "init"
+     ],
+     [
+      "P",
+      "let id",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "let kind: Kind",
+      "kind-2",
+      "prop"
+     ],
+     [
+      "P",
+      "let subjectID: UUID",
+      "subjectid",
+      "prop"
+     ],
+     [
+      "P",
+      "var stage: String",
+      "stage",
+      "prop"
+     ],
+     [
+      "P",
+      "var progress: Double",
+      "progress",
+      "prop"
+     ],
+     [
+      "P",
+      "var isProgressDeterminate: Bool",
+      "isprogressdeterminate",
+      "prop"
+     ],
+     [
+      "P",
+      "var canPause: Bool",
+      "canpause",
+      "prop"
+     ],
+     [
+      "P",
+      "var isPaused",
+      "ispaused",
+      "prop"
+     ],
+     [
+      "E",
+      "Kind",
+      "kind",
+      "enum"
+     ],
+     [
+      "C",
+      "case encoding",
+      "kind/encoding",
+      "case"
+     ],
+     [
+      "C",
+      "case qualityAnalysis",
+      "kind/qualityanalysis",
+      "case"
+     ],
+     [
+      "C",
+      "case audioEncoding",
+      "kind/audioencoding",
+      "case"
+     ],
+     [
+      "C",
+      "case sourceAnalysis",
+      "kind/sourceanalysis",
+      "case"
+     ],
+     [
+      "C",
+      "case seriesPreparation",
+      "kind/seriespreparation",
+      "case"
+     ]
+    ]
+   },
+   {
+    "name": "QueuedJob",
+    "slug": "queuedjob",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let id",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "let kind: ActiveJob.Kind",
+      "kind",
+      "prop"
+     ],
+     [
+      "P",
+      "let subjectID: UUID",
+      "subjectid",
+      "prop"
+     ],
+     [
+      "P",
+      "var outputURL: URL?",
+      "outputurl",
+      "prop"
+     ],
+     [
+      "P",
+      "var series: SeriesRequest?",
+      "series",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "PreparedJob",
+    "slug": "preparedjob",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let job: ActiveJob",
+      "job",
+      "prop"
+     ],
+     [
+      "P",
+      "var partialFileURL: URL?",
+      "partialfileurl",
+      "prop"
+     ],
+     [
+      "P",
+      "let work: @MainActor (JobContext) async -> Void",
+      "work",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "JobContext",
+    "slug": "jobcontext",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let job: ActiveJob",
+      "job",
+      "prop"
+     ],
+     [
+      "P",
+      "let control: FFmpegProcessControl",
+      "control",
+      "prop"
+     ],
+     [
+      "P",
+      "let elapsedDuration: () -> TimeInterval",
+      "elapsedduration",
+      "prop"
+     ],
+     [
+      "P",
+      "let onProgress: @Sendable (Double) -> Void",
+      "onprogress",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "JobProgressView",
+    "slug": "jobprogressview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let job: ActiveJob",
+      "job",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "JobFactory",
+    "slug": "jobfactory",
+    "letter": "C",
+    "members": [
+     [
+      "M",
+      "init(library:records:tools:services:queue:report:)",
+      "init(library:records:tools:services:queue:report:)",
+      "init"
+     ],
+     [
+      "M",
+      "func prepare(_:)",
+      "prepare(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func reservedOutputPaths()",
+      "reservedoutputpaths()",
+      "func"
+     ]
+    ]
+   },
+   {
+    "name": "SeriesRequest",
+    "slug": "seriesrequest",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let sourceID: UUID",
+      "sourceid",
+      "prop"
+     ],
+     [
+      "P",
+      "let base: EncodingSettings",
+      "base",
+      "prop"
+     ],
+     [
+      "P",
+      "let outputFolder: URL",
+      "outputfolder",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "OutputNaming",
+    "slug": "outputnaming",
+    "letter": "E",
+    "members": [
+     [
+      "M",
+      "static func availableFileURL(in:name:extension:reserved:)",
+      "availablefileurl(in:name:extension:reserved:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "PartialFileJournal",
+    "slug": "partialfilejournal",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "init(defaults:)",
+      "init(defaults:)",
+      "init"
+     ],
+     [
+      "M",
+      "func record(_:)",
+      "record(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func clear()",
+      "clear()",
+      "func"
+     ],
+     [
+      "M",
+      "func removeLeftover()",
+      "removeleftover()",
+      "func"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": {
+   "en": "Library files",
+   "it": "File della Libreria",
+   "es": "Archivos de la Biblioteca"
+  },
+  "types": [
+   {
+    "name": "MediaLibraryItem",
+    "slug": "medialibraryitem",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "init(url:document:)",
+      "init(url:document:)",
+      "init"
+     ],
+     [
+      "P",
+      "let id: UUID",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "let name: String",
+      "name",
+      "prop"
+     ],
+     [
+      "P",
+      "let dateAdded: Date",
+      "dateadded",
+      "prop"
+     ],
+     [
+      "P",
+      "var bookmarkData: Data",
+      "bookmarkdata",
+      "prop"
+     ],
+     [
+      "P",
+      "let hasVideo: Bool",
+      "hasvideo",
+      "prop"
+     ],
+     [
+      "P",
+      "let hasAudio: Bool",
+      "hasaudio",
+      "prop"
+     ],
+     [
+      "P",
+      "var frameTypeScan: SourceAnalysisResult?",
+      "frametypescan",
+      "prop"
+     ],
+     [
+      "P",
+      "var complexityMeasurement: ComplexityMeasurement?",
+      "complexitymeasurement",
+      "prop"
+     ],
+     [
+      "P",
+      "var video: VideoSummary?",
+      "video",
+      "prop"
+     ],
+     [
+      "P",
+      "var durationSeconds: Double?",
+      "durationseconds",
+      "prop"
+     ],
+     [
+      "P",
+      "let allowedContentTypes: [UTType]",
+      "allowedcontenttypes",
+      "sprop"
+     ],
+     [
+      "M",
+      "static func isSupportedFile(_:)",
+      "issupportedfile(_:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "VideoSummary",
+    "slug": "videosummary",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "init(document:)",
+      "init(document:)",
+      "init"
+     ],
+     [
+      "P",
+      "let width: Int",
+      "width",
+      "prop"
+     ],
+     [
+      "P",
+      "let height: Int",
+      "height",
+      "prop"
+     ],
+     [
+      "P",
+      "let framesPerSecond: Double",
+      "framespersecond",
+      "prop"
+     ],
+     [
+      "P",
+      "let bitrateBitsPerSecond: Int64?",
+      "bitratebitspersecond",
+      "prop"
+     ],
+     [
+      "P",
+      "let isUncompressed: Bool",
+      "isuncompressed",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "Bookmark",
+    "slug": "bookmark",
+    "letter": "E",
+    "members": [
+     [
+      "M",
+      "static func create(for:)",
+      "create(for:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func resolve(_:fileName:quietly:)",
+      "resolve(_:filename:quietly:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "MediaLibraryError",
+    "slug": "medialibraryerror",
+    "letter": "E",
+    "members": [
+     [
+      "C",
+      "case fileNotReachable(name:)",
+      "filenotreachable(name:)",
+      "case"
+     ],
+     [
+      "C",
+      "case itemNotFound",
+      "itemnotfound",
+      "case"
+     ],
+     [
+      "P",
+      "var errorDescription: String?",
+      "errordescription",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "FileIdentity",
+    "slug": "fileidentity",
+    "letter": "E",
+    "members": [
+     [
+      "M",
+      "static func isSameFile(_:_:)",
+      "issamefile(_:_:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "FFprobeDocument",
+    "slug": "ffprobedocument",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "init(from:)",
+      "init(from:)",
+      "init"
+     ],
+     [
+      "P",
+      "let streams: [FFprobeStream]",
+      "streams",
+      "prop"
+     ],
+     [
+      "P",
+      "let format: FFprobeFormat?",
+      "format",
+      "prop"
+     ],
+     [
+      "P",
+      "var videoStream: FFprobeStream?",
+      "videostream",
+      "prop"
+     ],
+     [
+      "P",
+      "var hasAudio: Bool",
+      "hasaudio",
+      "prop"
+     ],
+     [
+      "P",
+      "var isUsableMedia: Bool",
+      "isusablemedia",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "FFprobeStream",
+    "slug": "ffprobestream",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let index: Int?",
+      "index",
+      "prop"
+     ],
+     [
+      "P",
+      "let codecName: String?",
+      "codecname",
+      "prop"
+     ],
+     [
+      "P",
+      "let codecLongName: String?",
+      "codeclongname",
+      "prop"
+     ],
+     [
+      "P",
+      "let profile: String?",
+      "profile",
+      "prop"
+     ],
+     [
+      "P",
+      "let codecType: String?",
+      "codectype",
+      "prop"
+     ],
+     [
+      "P",
+      "let width: Int?",
+      "width",
+      "prop"
+     ],
+     [
+      "P",
+      "let height: Int?",
+      "height",
+      "prop"
+     ],
+     [
+      "P",
+      "let pixelFormat: String?",
+      "pixelformat",
+      "prop"
+     ],
+     [
+      "P",
+      "let frameRateAverage: String?",
+      "framerateaverage",
+      "prop"
+     ],
+     [
+      "P",
+      "let frameRateReal: String?",
+      "frameratereal",
+      "prop"
+     ],
+     [
+      "P",
+      "let sampleFormat: String?",
+      "sampleformat",
+      "prop"
+     ],
+     [
+      "P",
+      "let sampleRate: String?",
+      "samplerate",
+      "prop"
+     ],
+     [
+      "P",
+      "let channels: Int?",
+      "channels",
+      "prop"
+     ],
+     [
+      "P",
+      "let channelLayout: String?",
+      "channellayout",
+      "prop"
+     ],
+     [
+      "P",
+      "let bitsPerRawSample: String?",
+      "bitsperrawsample",
+      "prop"
+     ],
+     [
+      "P",
+      "let bitRate: String?",
+      "bitrate",
+      "prop"
+     ],
+     [
+      "P",
+      "let frameCount: String?",
+      "framecount",
+      "prop"
+     ],
+     [
+      "P",
+      "let tags: [String: String]?",
+      "tags",
+      "prop"
+     ],
+     [
+      "P",
+      "let disposition: [String: Int]?",
+      "disposition",
+      "prop"
+     ],
+     [
+      "P",
+      "var bitRateBitsPerSecond: Int64?",
+      "bitratebitspersecond",
+      "prop"
+     ],
+     [
+      "P",
+      "var isAttachedPicture: Bool",
+      "isattachedpicture",
+      "prop"
+     ],
+     [
+      "P",
+      "var isUncompressedVideo: Bool",
+      "isuncompressedvideo",
+      "prop"
+     ],
+     [
+      "P",
+      "var isUncompressed: Bool",
+      "isuncompressed",
+      "prop"
+     ],
+     [
+      "P",
+      "var sampleRateHz: Int?",
+      "sampleratehz",
+      "prop"
+     ],
+     [
+      "P",
+      "var pixelFormatBitDepth: Int?",
+      "pixelformatbitdepth",
+      "prop"
+     ],
+     [
+      "P",
+      "var frameRate: Double?",
+      "framerate",
+      "prop"
+     ],
+     [
+      "P",
+      "var codecDisplayName: String",
+      "codecdisplayname",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "FFprobeFormat",
+    "slug": "ffprobeformat",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let formatName: String?",
+      "formatname",
+      "prop"
+     ],
+     [
+      "P",
+      "let longName: String?",
+      "longname",
+      "prop"
+     ],
+     [
+      "P",
+      "let duration: String?",
+      "duration",
+      "prop"
+     ],
+     [
+      "P",
+      "let size: String?",
+      "size",
+      "prop"
+     ],
+     [
+      "P",
+      "let bitRate: String?",
+      "bitrate",
+      "prop"
+     ],
+     [
+      "P",
+      "let tags: [String: String]?",
+      "tags",
+      "prop"
+     ],
+     [
+      "P",
+      "var durationSeconds: Double?",
+      "durationseconds",
+      "prop"
+     ],
+     [
+      "P",
+      "var sizeBytes: Int64?",
+      "sizebytes",
+      "prop"
+     ],
+     [
+      "P",
+      "var bitRateBitsPerSecond: Int64?",
+      "bitratebitspersecond",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "StreamBitrateAnalysis",
+    "slug": "streambitrateanalysis",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let streamIndex: Int",
+      "streamindex",
+      "prop"
+     ],
+     [
+      "P",
+      "let mode: StreamBitrateMode",
+      "mode",
+      "prop"
+     ],
+     [
+      "P",
+      "let classificationMethod: StreamBitrateClassificationMethod",
+      "classificationmethod",
+      "prop"
+     ],
+     [
+      "P",
+      "let averageBitRateBitsPerSecond: Int64?",
+      "averagebitratebitspersecond",
+      "prop"
+     ],
+     [
+      "P",
+      "let sampledDurationSeconds: Double",
+      "sampleddurationseconds",
+      "prop"
+     ],
+     [
+      "P",
+      "let coefficientOfVariation: Double?",
+      "coefficientofvariation",
+      "prop"
+     ],
+     [
+      "P",
+      "let analyzedWindowCount: Int",
+      "analyzedwindowcount",
+      "prop"
+     ],
+     [
+      "P",
+      "let analyzedFrameCount: Int",
+      "analyzedframecount",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "StreamBitrateMode",
+    "slug": "streambitratemode",
+    "letter": "E",
+    "members": [
+     [
+      "C",
+      "case constant",
+      "constant",
+      "case"
+     ],
+     [
+      "C",
+      "case variable",
+      "variable",
+      "case"
+     ],
+     [
+      "C",
+      "case undetermined",
+      "undetermined",
+      "case"
+     ]
+    ]
+   },
+   {
+    "name": "StreamBitrateClassificationMethod",
+    "slug": "streambitrateclassificationmethod",
+    "letter": "E",
+    "members": [
+     [
+      "C",
+      "case direct",
+      "direct",
+      "case"
+     ],
+     [
+      "C",
+      "case estimated",
+      "estimated",
+      "case"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": {
+   "en": "Analysis of the original video",
+   "it": "Analisi del video originale",
+   "es": "Análisis del vídeo original"
+  },
+  "types": [
+   {
+    "name": "SourceAnalysisResult",
+    "slug": "sourceanalysisresult",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let frameTypes: VideoFrameTypeSummary",
+      "frametypes",
+      "prop"
+     ],
+     [
+      "P",
+      "let analyzedAt: Date",
+      "analyzedat",
+      "prop"
+     ],
+     [
+      "P",
+      "let file: FileFingerprint",
+      "file",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "ComplexityProbe",
+    "slug": "complexityprobe",
+    "letter": "E",
+    "members": [
+     [
+      "P",
+      "let crf",
+      "crf",
+      "sprop"
+     ],
+     [
+      "P",
+      "let preset",
+      "preset",
+      "sprop"
+     ],
+     [
+      "P",
+      "let sampleSeconds",
+      "sampleseconds",
+      "sprop"
+     ],
+     [
+      "P",
+      "let wholeVideoLimitSeconds",
+      "wholevideolimitseconds",
+      "sprop"
+     ],
+     [
+      "M",
+      "static func samples(start:duration:)",
+      "samples(start:duration:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func arguments(sourceURL:sample:destinationURL:)",
+      "arguments(sourceurl:sample:destinationurl:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func referenceBitrateKbps(sourceURL:start:duration:processControl:)",
+      "referencebitratekbps(sourceurl:start:duration:processcontrol:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "ComplexityMeasurement",
+    "slug": "complexitymeasurement",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let referenceKbps: Double",
+      "referencekbps",
+      "prop"
+     ],
+     [
+      "P",
+      "let isSampled: Bool",
+      "issampled",
+      "prop"
+     ],
+     [
+      "P",
+      "let measuredAt: Date",
+      "measuredat",
+      "prop"
+     ],
+     [
+      "P",
+      "let file: FileFingerprint",
+      "file",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "FileFingerprint",
+    "slug": "filefingerprint",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "init(of:)",
+      "init(of:)",
+      "init"
+     ],
+     [
+      "P",
+      "let sizeBytes: Int64?",
+      "sizebytes",
+      "prop"
+     ],
+     [
+      "P",
+      "let modificationDate: Date?",
+      "modificationdate",
+      "prop"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": {
+   "en": "Experiments and encoding settings",
+   "it": "Esperimenti e impostazioni di codifica",
+   "es": "Experimentos y ajustes de codificación"
+  },
+  "types": [
+   {
+    "name": "EncodingExperiment",
+    "slug": "encodingexperiment",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "init(source:settings:)",
+      "init(source:settings:)",
+      "init"
+     ],
+     [
+      "P",
+      "let id: UUID",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "let sourceVideoID: UUID",
+      "sourcevideoid",
+      "prop"
+     ],
+     [
+      "P",
+      "let sourceName: String",
+      "sourcename",
+      "prop"
+     ],
+     [
+      "P",
+      "var sourceBookmarkData: Data",
+      "sourcebookmarkdata",
+      "prop"
+     ],
+     [
+      "P",
+      "let createdAt: Date",
+      "createdat",
+      "prop"
+     ],
+     [
+      "P",
+      "var settings: EncodingSettings",
+      "settings",
+      "prop"
+     ],
+     [
+      "P",
+      "var status: ExperimentStatus",
+      "status",
+      "prop"
+     ],
+     [
+      "P",
+      "var outputFileName: String?",
+      "outputfilename",
+      "prop"
+     ],
+     [
+      "P",
+      "var outputBookmarkData: Data?",
+      "outputbookmarkdata",
+      "prop"
+     ],
+     [
+      "P",
+      "var outputInfo: EncodingOutputInfo?",
+      "outputinfo",
+      "prop"
+     ],
+     [
+      "P",
+      "var seriesID: UUID?",
+      "seriesid",
+      "prop"
+     ],
+     [
+      "P",
+      "var seriesReferenceKbps: Double?",
+      "seriesreferencekbps",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "EncodingSettings",
+    "slug": "encodingsettings",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var codec: VideoCodec",
+      "codec",
+      "prop"
+     ],
+     [
+      "P",
+      "var backend: EncodingBackend",
+      "backend",
+      "prop"
+     ],
+     [
+      "P",
+      "var profile: VideoProfile",
+      "profile",
+      "prop"
+     ],
+     [
+      "P",
+      "var rateControlMode: EncodingRateControlMode",
+      "ratecontrolmode",
+      "prop"
+     ],
+     [
+      "P",
+      "var crfValue: Int",
+      "crfvalue",
+      "prop"
+     ],
+     [
+      "P",
+      "var quantizerValue: Int",
+      "quantizervalue",
+      "prop"
+     ],
+     [
+      "P",
+      "var videoBitrateKbps: Int",
+      "videobitratekbps",
+      "prop"
+     ],
+     [
+      "P",
+      "var gopSize: Int",
+      "gopsize",
+      "prop"
+     ],
+     [
+      "P",
+      "var bFrameCount: Int",
+      "bframecount",
+      "prop"
+     ],
+     [
+      "P",
+      "var audioMode: AudioEncodingMode",
+      "audiomode",
+      "prop"
+     ],
+     [
+      "P",
+      "var audioBitrateKbps: Int",
+      "audiobitratekbps",
+      "prop"
+     ],
+     [
+      "P",
+      "var clip: ClipRange?",
+      "clip",
+      "prop"
+     ],
+     [
+      "P",
+      "var twoPass: Bool?",
+      "twopass",
+      "prop"
+     ],
+     [
+      "P",
+      "var withStandardPasses: EncodingSettings",
+      "withstandardpasses",
+      "prop"
+     ],
+     [
+      "P",
+      "var normalized: EncodingSettings",
+      "normalized",
+      "prop"
+     ],
+     [
+      "P",
+      "var usesTwoPass: Bool",
+      "usestwopass",
+      "prop"
+     ],
+     [
+      "P",
+      "var effectiveRateControlMode: EncodingRateControlMode",
+      "effectiveratecontrolmode",
+      "prop"
+     ],
+     [
+      "P",
+      "var pixelFormat: String",
+      "pixelformat",
+      "prop"
+     ],
+     [
+      "P",
+      "var analysisPixelFormat: String",
+      "analysispixelformat",
+      "prop"
+     ],
+     [
+      "P",
+      "var codecDescription: String",
+      "codecdescription",
+      "prop"
+     ],
+     [
+      "P",
+      "var rateControlDescription: String",
+      "ratecontroldescription",
+      "prop"
+     ],
+     [
+      "P",
+      "var structureDescription: String",
+      "structuredescription",
+      "prop"
+     ],
+     [
+      "P",
+      "var curveSeriesName: String",
+      "curveseriesname",
+      "prop"
+     ],
+     [
+      "P",
+      "var curveKey: CurveKey",
+      "curvekey",
+      "prop"
+     ],
+     [
+      "M",
+      "func isEquivalent(to:)",
+      "isequivalent(to:)",
+      "func"
+     ],
+     [
+      "M",
+      "static func comparisonOrder(_:_:)",
+      "comparisonorder(_:_:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "VideoCodec",
+    "slug": "videocodec",
+    "letter": "E",
+    "members": [
+     [
+      "C",
+      "case h264",
+      "h264",
+      "case"
+     ],
+     [
+      "C",
+      "case hevc",
+      "hevc",
+      "case"
+     ],
+     [
+      "P",
+      "var id: String",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "var title: String",
+      "title",
+      "prop"
+     ],
+     [
+      "P",
+      "var profiles: [VideoProfile]",
+      "profiles",
+      "prop"
+     ],
+     [
+      "M",
+      "func encoderName(using:)",
+      "encodername(using:)",
+      "func"
+     ]
+    ]
+   },
+   {
+    "name": "VideoProfile",
+    "slug": "videoprofile",
+    "letter": "E",
+    "members": [
+     [
+      "C",
+      "case baseline",
+      "baseline",
+      "case"
+     ],
+     [
+      "C",
+      "case main",
+      "main",
+      "case"
+     ],
+     [
+      "C",
+      "case high",
+      "high",
+      "case"
+     ],
+     [
+      "C",
+      "case main10",
+      "main10",
+      "case"
+     ],
+     [
+      "P",
+      "var id: String",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "var title: String",
+      "title",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "EncodingBackend",
+    "slug": "encodingbackend",
+    "letter": "E",
+    "members": [
+     [
+      "C",
+      "case hardware",
+      "hardware",
+      "case"
+     ],
+     [
+      "C",
+      "case software",
+      "software",
+      "case"
+     ],
+     [
+      "P",
+      "var id: String",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "var title: String",
+      "title",
+      "prop"
+     ],
+     [
+      "P",
+      "var fileNameTag: String",
+      "filenametag",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "EncodingRateControlMode",
+    "slug": "encodingratecontrolmode",
+    "letter": "E",
+    "members": [
+     [
+      "C",
+      "case bitrate",
+      "bitrate",
+      "case"
+     ],
+     [
+      "C",
+      "case constantQuality",
+      "constantquality",
+      "case"
+     ],
+     [
+      "C",
+      "case constantQuantizer",
+      "constantquantizer",
+      "case"
+     ],
+     [
+      "P",
+      "var id: String",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "var title: String",
+      "title",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "AudioEncodingMode",
+    "slug": "audioencodingmode",
+    "letter": "E",
+    "members": [
+     [
+      "C",
+      "case passthrough",
+      "passthrough",
+      "case"
+     ],
+     [
+      "C",
+      "case aac",
+      "aac",
+      "case"
+     ],
+     [
+      "P",
+      "var id: String",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "var title: String",
+      "title",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "ClipRange",
+    "slug": "cliprange",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var startSeconds: Double",
+      "startseconds",
+      "prop"
+     ],
+     [
+      "P",
+      "var durationSeconds: Double",
+      "durationseconds",
+      "prop"
+     ],
+     [
+      "P",
+      "var inputArguments: [String]",
+      "inputarguments",
+      "prop"
+     ],
+     [
+      "P",
+      "var description: String",
+      "description",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "ComparisonSeries",
+    "slug": "comparisonseries",
+    "letter": "E",
+    "members": [
+     [
+      "P",
+      "let referenceMultipliers",
+      "referencemultipliers",
+      "sprop"
+     ],
+     [
+      "M",
+      "static func bitratesKbps(referenceKbps:sourceBitrateKbps:)",
+      "bitrateskbps(referencekbps:sourcebitratekbps:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func settings(from:bitratesKbps:)",
+      "settings(from:bitrateskbps:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "CurveKey",
+    "slug": "curvekey",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "init(_:)",
+      "init(_:)",
+      "init"
+     ],
+     [
+      "P",
+      "let codec: VideoCodec",
+      "codec",
+      "prop"
+     ],
+     [
+      "P",
+      "let profile: VideoProfile",
+      "profile",
+      "prop"
+     ],
+     [
+      "P",
+      "let backend: EncodingBackend",
+      "backend",
+      "prop"
+     ],
+     [
+      "P",
+      "let gopSize: Int",
+      "gopsize",
+      "prop"
+     ],
+     [
+      "P",
+      "let bFrameCount: Int?",
+      "bframecount",
+      "prop"
+     ],
+     [
+      "P",
+      "let rateControl: EncodingRateControlMode",
+      "ratecontrol",
+      "prop"
+     ],
+     [
+      "P",
+      "let twoPass: Bool",
+      "twopass",
+      "prop"
+     ],
+     [
+      "M",
+      "static func <(lhs:rhs:)",
+      "%3C(lhs:rhs:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "ExperimentStatus",
+    "slug": "experimentstatus",
+    "letter": "E",
+    "members": [
+     [
+      "C",
+      "case ready",
+      "ready",
+      "case"
+     ],
+     [
+      "C",
+      "case completed",
+      "completed",
+      "case"
+     ],
+     [
+      "C",
+      "case failed",
+      "failed",
+      "case"
+     ],
+     [
+      "P",
+      "var title: String",
+      "title",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "EncodingOutputInfo",
+    "slug": "encodingoutputinfo",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var fileSizeBytes: Int64?",
+      "filesizebytes",
+      "prop"
+     ],
+     [
+      "P",
+      "var durationSeconds: Double?",
+      "durationseconds",
+      "prop"
+     ],
+     [
+      "P",
+      "var encodingDurationSeconds: Double?",
+      "encodingdurationseconds",
+      "prop"
+     ],
+     [
+      "P",
+      "var videoBitrateBitsPerSecond: Int64?",
+      "videobitratebitspersecond",
+      "prop"
+     ],
+     [
+      "P",
+      "var audioBitrateBitsPerSecond: Int64?",
+      "audiobitratebitspersecond",
+      "prop"
+     ],
+     [
+      "P",
+      "var totalBitrateBitsPerSecond: Int64?",
+      "totalbitratebitspersecond",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "AudioExperiment",
+    "slug": "audioexperiment",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "init(source:encoder:bitrateKbps:clip:)",
+      "init(source:encoder:bitratekbps:clip:)",
+      "init"
+     ],
+     [
+      "P",
+      "let id: UUID",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "let sourceVideoID: UUID",
+      "sourcevideoid",
+      "prop"
+     ],
+     [
+      "P",
+      "let sourceName: String",
+      "sourcename",
+      "prop"
+     ],
+     [
+      "P",
+      "var sourceBookmarkData: Data",
+      "sourcebookmarkdata",
+      "prop"
+     ],
+     [
+      "P",
+      "let encoder: AudioEncoder",
+      "encoder",
+      "prop"
+     ],
+     [
+      "P",
+      "let bitrateKbps: Int",
+      "bitratekbps",
+      "prop"
+     ],
+     [
+      "P",
+      "let clip: ClipRange?",
+      "clip",
+      "prop"
+     ],
+     [
+      "P",
+      "var status: ExperimentStatus",
+      "status",
+      "prop"
+     ],
+     [
+      "P",
+      "var outputBookmarkData: Data?",
+      "outputbookmarkdata",
+      "prop"
+     ],
+     [
+      "P",
+      "var output: AudioOutputInfo?",
+      "output",
+      "prop"
+     ],
+     [
+      "P",
+      "let seriesBitratesKbps",
+      "seriesbitrateskbps",
+      "sprop"
+     ],
+     [
+      "M",
+      "static func averageMeasuredKbps(_:)",
+      "averagemeasuredkbps(_:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "AudioEncoder",
+    "slug": "audioencoder",
+    "letter": "E",
+    "members": [
+     [
+      "C",
+      "case ffmpeg",
+      "ffmpeg",
+      "case"
+     ],
+     [
+      "C",
+      "case apple",
+      "apple",
+      "case"
+     ],
+     [
+      "P",
+      "var id: String",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "var title: String",
+      "title",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "AudioOutputInfo",
+    "slug": "audiooutputinfo",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let fileName: String",
+      "filename",
+      "prop"
+     ],
+     [
+      "P",
+      "let fileSizeBytes: Int64?",
+      "filesizebytes",
+      "prop"
+     ],
+     [
+      "P",
+      "let bitrateBitsPerSecond: Int64?",
+      "bitratebitspersecond",
+      "prop"
+     ],
+     [
+      "P",
+      "let durationSeconds: Double?",
+      "durationseconds",
+      "prop"
+     ],
+     [
+      "P",
+      "let encodingDurationSeconds: Double",
+      "encodingdurationseconds",
+      "prop"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": {
+   "en": "Encoding and external tools",
+   "it": "Codifica e strumenti esterni",
+   "es": "Codificación y herramientas externas"
+  },
+  "types": [
+   {
+    "name": "EncodingService",
+    "slug": "encodingservice",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "func encode(settings:sourceURL:outputURL:processControl:elapsedDuration:onProgress:)",
+      "encode(settings:sourceurl:outputurl:processcontrol:elapsedduration:onprogress:)",
+      "func"
+     ],
+     [
+      "M",
+      "static func partialURL(for:)",
+      "partialurl(for:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func moveIntoPlace(_:to:)",
+      "moveintoplace(_:to:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func arguments(settings:sourceURL:destinationURL:csvURL:twoPass:)",
+      "arguments(settings:sourceurl:destinationurl:csvurl:twopass:)",
+      "sfunc"
+     ],
+     [
+      "S",
+      "TwoPass",
+      "twopass",
+      "struct"
+     ],
+     [
+      "P",
+      "let number: Int",
+      "twopass/number",
+      "prop"
+     ],
+     [
+      "P",
+      "let statsURL: URL",
+      "twopass/statsurl",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "AudioEncodingService",
+    "slug": "audioencodingservice",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "func encode(_:sourceURL:outputURL:processControl:elapsedDuration:onProgress:)",
+      "encode(_:sourceurl:outputurl:processcontrol:elapsedduration:onprogress:)",
+      "func"
+     ]
+    ]
+   },
+   {
+    "name": "EncodingServiceOutput",
+    "slug": "encodingserviceoutput",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let outputFileName: String",
+      "outputfilename",
+      "prop"
+     ],
+     [
+      "P",
+      "let outputBookmarkData: Data",
+      "outputbookmarkdata",
+      "prop"
+     ],
+     [
+      "P",
+      "let outputInfo: EncodingOutputInfo",
+      "outputinfo",
+      "prop"
+     ],
+     [
+      "P",
+      "var frameQuantization: [FrameQuantizationSample]",
+      "framequantization",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "FFmpegProcessRunner",
+    "slug": "ffmpegprocessrunner",
+    "letter": "E",
+    "members": [
+     [
+      "M",
+      "static func run(executableURL:arguments:durationSeconds:processControl:onProgress:)",
+      "run(executableurl:arguments:durationseconds:processcontrol:onprogress:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "FFmpegProcessControl",
+    "slug": "ffmpegprocesscontrol",
+    "letter": "C",
+    "members": [
+     [
+      "P",
+      "var isPauseRequested: Bool",
+      "ispauserequested",
+      "prop"
+     ],
+     [
+      "M",
+      "func install(_:)",
+      "install(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func clear(_:)",
+      "clear(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func pause()",
+      "pause()",
+      "func"
+     ],
+     [
+      "M",
+      "func resume()",
+      "resume()",
+      "func"
+     ],
+     [
+      "M",
+      "func cancel()",
+      "cancel()",
+      "func"
+     ]
+    ]
+   },
+   {
+    "name": "ProcessExecutionResult",
+    "slug": "processexecutionresult",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let exitCode: Int32",
+      "exitcode",
+      "prop"
+     ],
+     [
+      "P",
+      "let standardOutput: Data",
+      "standardoutput",
+      "prop"
+     ],
+     [
+      "P",
+      "let standardError: Data",
+      "standarderror",
+      "prop"
+     ],
+     [
+      "P",
+      "var outputText: String",
+      "outputtext",
+      "prop"
+     ],
+     [
+      "P",
+      "var errorText: String",
+      "errortext",
+      "prop"
+     ],
+     [
+      "P",
+      "var errorSummary: String",
+      "errorsummary",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "FFprobeService",
+    "slug": "ffprobeservice",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "func probe(_:)",
+      "probe(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func countVideoFrames(_:processControl:)",
+      "countvideoframes(_:processcontrol:)",
+      "func"
+     ],
+     [
+      "M",
+      "func frameTypeSummary(_:processControl:)",
+      "frametypesummary(_:processcontrol:)",
+      "func"
+     ],
+     [
+      "M",
+      "func frameTypes(_:processControl:)",
+      "frametypes(_:processcontrol:)",
+      "func"
+     ],
+     [
+      "M",
+      "func frameSizes(_:processControl:)",
+      "framesizes(_:processcontrol:)",
+      "func"
+     ],
+     [
+      "M",
+      "func analyzeBitrate(_:streams:)",
+      "analyzebitrate(_:streams:)",
+      "func"
+     ],
+     [
+      "M",
+      "static func sizesInDisplayOrder(_:)",
+      "sizesindisplayorder(_:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func decodeJSON(_:from:)",
+      "decodejson(_:from:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func mpegAudioMode(codecName:frameSizes:)",
+      "mpegaudiomode(codecname:framesizes:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "MediaToolService",
+    "slug": "mediatoolservice",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "func check()",
+      "check()",
+      "func"
+     ],
+     [
+      "M",
+      "static func description(of:in:)",
+      "description(of:in:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func homebrewVersion(of:)",
+      "homebrewversion(of:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "MediaToolStatus",
+    "slug": "mediatoolstatus",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let ffmpegVersion: String",
+      "ffmpegversion",
+      "prop"
+     ],
+     [
+      "P",
+      "let ffprobeVersion: String",
+      "ffprobeversion",
+      "prop"
+     ],
+     [
+      "P",
+      "let isH264HardwareEncoderAvailable: Bool",
+      "ish264hardwareencoderavailable",
+      "prop"
+     ],
+     [
+      "P",
+      "let isHEVCHardwareEncoderAvailable: Bool",
+      "ishevchardwareencoderavailable",
+      "prop"
+     ],
+     [
+      "P",
+      "let isLibVMAFAvailable: Bool",
+      "islibvmafavailable",
+      "prop"
+     ],
+     [
+      "P",
+      "let isAppleAACAvailable: Bool",
+      "isappleaacavailable",
+      "prop"
+     ],
+     [
+      "P",
+      "var h264EncoderDetail: String?",
+      "h264encoderdetail",
+      "prop"
+     ],
+     [
+      "P",
+      "var hevcEncoderDetail: String?",
+      "hevcencoderdetail",
+      "prop"
+     ],
+     [
+      "P",
+      "var libVMAFDetail: String?",
+      "libvmafdetail",
+      "prop"
+     ],
+     [
+      "P",
+      "var appleAACDetail: String?",
+      "appleaacdetail",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "MediaToolPaths",
+    "slug": "mediatoolpaths",
+    "letter": "E",
+    "members": [
+     [
+      "P",
+      "let ffmpeg",
+      "ffmpeg",
+      "sprop"
+     ],
+     [
+      "P",
+      "let ffprobe",
+      "ffprobe",
+      "sprop"
+     ]
+    ]
+   },
+   {
+    "name": "AppError",
+    "slug": "apperror",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "init(_:)",
+      "init(_:)",
+      "init"
+     ],
+     [
+      "P",
+      "let errorDescription: String?",
+      "errordescription",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "MediaServices",
+    "slug": "mediaservices",
+    "letter": "Pr",
+    "members": [
+     [
+      "M",
+      "func checkTools()",
+      "checktools()",
+      "func"
+     ],
+     [
+      "M",
+      "func probe(_:)",
+      "probe(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func analyzeBitrate(_:streams:)",
+      "analyzebitrate(_:streams:)",
+      "func"
+     ],
+     [
+      "M",
+      "func frameTypes(_:processControl:)",
+      "frametypes(_:processcontrol:)",
+      "func"
+     ],
+     [
+      "M",
+      "func referenceBitrateKbps(_:start:duration:processControl:)",
+      "referencebitratekbps(_:start:duration:processcontrol:)",
+      "func"
+     ],
+     [
+      "M",
+      "func encodeVideo(settings:sourceURL:outputURL:processControl:elapsedDuration:onProgress:)",
+      "encodevideo(settings:sourceurl:outputurl:processcontrol:elapsedduration:onprogress:)",
+      "func"
+     ],
+     [
+      "M",
+      "func encodeAudio(_:sourceURL:outputURL:processControl:elapsedDuration:onProgress:)",
+      "encodeaudio(_:sourceurl:outputurl:processcontrol:elapsedduration:onprogress:)",
+      "func"
+     ],
+     [
+      "M",
+      "func analyzeQuality(experiment:sourceURL:outputURL:processControl:elapsedDuration:onStage:onVMAFStarted:onProgress:)",
+      "analyzequality(experiment:sourceurl:outputurl:processcontrol:elapsedduration:onstage:onvmafstarted:onprogress:)",
+      "func"
+     ],
+     [
+      "M",
+      "func extractFrame(from:index:clip:)",
+      "extractframe(from:index:clip:)",
+      "func"
+     ]
+    ]
+   },
+   {
+    "name": "FFmpegServices",
+    "slug": "ffmpegservices",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "func checkTools()",
+      "checktools()",
+      "func"
+     ],
+     [
+      "M",
+      "func probe(_:)",
+      "probe(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func analyzeBitrate(_:streams:)",
+      "analyzebitrate(_:streams:)",
+      "func"
+     ],
+     [
+      "M",
+      "func frameTypes(_:processControl:)",
+      "frametypes(_:processcontrol:)",
+      "func"
+     ],
+     [
+      "M",
+      "func referenceBitrateKbps(_:start:duration:processControl:)",
+      "referencebitratekbps(_:start:duration:processcontrol:)",
+      "func"
+     ],
+     [
+      "M",
+      "func encodeVideo(settings:sourceURL:outputURL:processControl:elapsedDuration:onProgress:)",
+      "encodevideo(settings:sourceurl:outputurl:processcontrol:elapsedduration:onprogress:)",
+      "func"
+     ],
+     [
+      "M",
+      "func encodeAudio(_:sourceURL:outputURL:processControl:elapsedDuration:onProgress:)",
+      "encodeaudio(_:sourceurl:outputurl:processcontrol:elapsedduration:onprogress:)",
+      "func"
+     ],
+     [
+      "M",
+      "func analyzeQuality(experiment:sourceURL:outputURL:processControl:elapsedDuration:onStage:onVMAFStarted:onProgress:)",
+      "analyzequality(experiment:sourceurl:outputurl:processcontrol:elapsedduration:onstage:onvmafstarted:onprogress:)",
+      "func"
+     ],
+     [
+      "M",
+      "func extractFrame(from:index:clip:)",
+      "extractframe(from:index:clip:)",
+      "func"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": {
+   "en": "Quality analysis",
+   "it": "Analisi della qualità",
+   "es": "Análisis de calidad"
+  },
+  "types": [
+   {
+    "name": "QualityAnalysisService",
+    "slug": "qualityanalysisservice",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "func analyze(experiment:sourceURL:outputURL:processControl:elapsedDuration:onStage:onVMAFStarted:onProgress:)",
+      "analyze(experiment:sourceurl:outputurl:processcontrol:elapsedduration:onstage:onvmafstarted:onprogress:)",
+      "func"
+     ],
+     [
+      "M",
+      "static func extractFrame(from:index:clip:)",
+      "extractframe(from:index:clip:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "VideoQualityAnalysisResult",
+    "slug": "videoqualityanalysisresult",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "init(experiment:report:plan:originalFrameCount:outputFrameCount:analysisDurationSeconds:outputFileSizeBytes:videoBitrateBitsPerSecond:frameTypeSummary:framesPerSecond:)",
+      "init(experiment:report:plan:originalframecount:outputframecount:analysisdurationseconds:outputfilesizebytes:videobitratebitspersecond:frametypesummary:framespersecond:)",
+      "init"
+     ],
+     [
+      "M",
+      "init(from:)",
+      "init(from:)",
+      "init"
+     ],
+     [
+      "P",
+      "let id: UUID",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "let experimentID: UUID",
+      "experimentid",
+      "prop"
+     ],
+     [
+      "P",
+      "let outputFileName: String",
+      "outputfilename",
+      "prop"
+     ],
+     [
+      "P",
+      "let analyzedAt: Date",
+      "analyzedat",
+      "prop"
+     ],
+     [
+      "P",
+      "let analysisDurationSeconds: Double",
+      "analysisdurationseconds",
+      "prop"
+     ],
+     [
+      "P",
+      "let originalFrameCount: Int?",
+      "originalframecount",
+      "prop"
+     ],
+     [
+      "P",
+      "let outputFrameCount: Int?",
+      "outputframecount",
+      "prop"
+     ],
+     [
+      "P",
+      "let outputFileSizeBytes: Int64?",
+      "outputfilesizebytes",
+      "prop"
+     ],
+     [
+      "P",
+      "let videoBitrateBitsPerSecond: Int64?",
+      "videobitratebitspersecond",
+      "prop"
+     ],
+     [
+      "P",
+      "let encodingSettings: EncodingSettings",
+      "encodingsettings",
+      "prop"
+     ],
+     [
+      "P",
+      "let frameTypeSummary: VideoFrameTypeSummary?",
+      "frametypesummary",
+      "prop"
+     ],
+     [
+      "P",
+      "let comparedFrameCount: Int",
+      "comparedframecount",
+      "prop"
+     ],
+     [
+      "P",
+      "let summary: QualityMetricSummary",
+      "summary",
+      "prop"
+     ],
+     [
+      "P",
+      "let vmafFrameCount: Int",
+      "vmafframecount",
+      "prop"
+     ],
+     [
+      "P",
+      "let vmafMinimum: Double?",
+      "vmafminimum",
+      "prop"
+     ],
+     [
+      "P",
+      "let worstFrameIndex: Int?",
+      "worstframeindex",
+      "prop"
+     ],
+     [
+      "P",
+      "let vmafAt1080p: Bool?",
+      "vmafat1080p",
+      "prop"
+     ],
+     [
+      "P",
+      "let vmafModel: String?",
+      "vmafmodel",
+      "prop"
+     ],
+     [
+      "P",
+      "let framesPerSecond: Double?",
+      "framespersecond",
+      "prop"
+     ],
+     [
+      "E",
+      "CodingKeys",
+      "codingkeys",
+      "enum"
+     ],
+     [
+      "C",
+      "case id",
+      "codingkeys/id",
+      "case"
+     ],
+     [
+      "C",
+      "case experimentID",
+      "codingkeys/experimentid",
+      "case"
+     ],
+     [
+      "C",
+      "case outputFileName",
+      "codingkeys/outputfilename",
+      "case"
+     ],
+     [
+      "C",
+      "case analyzedAt",
+      "codingkeys/analyzedat",
+      "case"
+     ],
+     [
+      "C",
+      "case analysisDurationSeconds",
+      "codingkeys/analysisdurationseconds",
+      "case"
+     ],
+     [
+      "C",
+      "case originalFrameCount",
+      "codingkeys/originalframecount",
+      "case"
+     ],
+     [
+      "C",
+      "case outputFrameCount",
+      "codingkeys/outputframecount",
+      "case"
+     ],
+     [
+      "C",
+      "case outputFileSizeBytes",
+      "codingkeys/outputfilesizebytes",
+      "case"
+     ],
+     [
+      "C",
+      "case videoBitrateBitsPerSecond",
+      "codingkeys/videobitratebitspersecond",
+      "case"
+     ],
+     [
+      "C",
+      "case encodingSettings",
+      "codingkeys/encodingsettings",
+      "case"
+     ],
+     [
+      "C",
+      "case frameTypeSummary",
+      "codingkeys/frametypesummary",
+      "case"
+     ],
+     [
+      "C",
+      "case comparedFrameCount",
+      "codingkeys/comparedframecount",
+      "case"
+     ],
+     [
+      "C",
+      "case summary",
+      "codingkeys/summary",
+      "case"
+     ],
+     [
+      "C",
+      "case vmafFrameCount",
+      "codingkeys/vmafframecount",
+      "case"
+     ],
+     [
+      "C",
+      "case vmafMinimum",
+      "codingkeys/vmafminimum",
+      "case"
+     ],
+     [
+      "C",
+      "case worstFrameIndex",
+      "codingkeys/worstframeindex",
+      "case"
+     ],
+     [
+      "C",
+      "case vmafAt1080p",
+      "codingkeys/vmafat1080p",
+      "case"
+     ],
+     [
+      "C",
+      "case vmafModel",
+      "codingkeys/vmafmodel",
+      "case"
+     ],
+     [
+      "C",
+      "case framesPerSecond",
+      "codingkeys/framespersecond",
+      "case"
+     ]
+    ]
+   },
+   {
+    "name": "QualityAnalysisOutput",
+    "slug": "qualityanalysisoutput",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let result: VideoQualityAnalysisResult",
+      "result",
+      "prop"
+     ],
+     [
+      "P",
+      "let frames: AnalysisFrameData",
+      "frames",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "AnalysisFrameData",
+    "slug": "analysisframedata",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var vmafPerFrame: [Double]",
+      "vmafperframe",
+      "prop"
+     ],
+     [
+      "P",
+      "var frameSizes: [Int]?",
+      "framesizes",
+      "prop"
+     ],
+     [
+      "P",
+      "var frameTypes: String?",
+      "frametypes",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "VMAFPlan",
+    "slug": "vmafplan",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let model: String",
+      "model",
+      "prop"
+     ],
+     [
+      "P",
+      "let scaledWidth: Int?",
+      "scaledwidth",
+      "prop"
+     ],
+     [
+      "P",
+      "let scaledHeight: Int?",
+      "scaledheight",
+      "prop"
+     ],
+     [
+      "P",
+      "var scaleFilter: String?",
+      "scalefilter",
+      "prop"
+     ],
+     [
+      "P",
+      "var isUpscaled: Bool",
+      "isupscaled",
+      "prop"
+     ],
+     [
+      "P",
+      "let defaultModel",
+      "defaultmodel",
+      "sprop"
+     ],
+     [
+      "P",
+      "let model4K",
+      "model4k",
+      "sprop"
+     ],
+     [
+      "P",
+      "let pixelFormat",
+      "pixelformat",
+      "sprop"
+     ],
+     [
+      "M",
+      "static func forVideo(width:height:)",
+      "forvideo(width:height:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "VMAFFrameStatistics",
+    "slug": "vmafframestatistics",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "init(_:)",
+      "init(_:)",
+      "init"
+     ],
+     [
+      "P",
+      "let count: Int",
+      "count",
+      "prop"
+     ],
+     [
+      "P",
+      "let minimum: Double?",
+      "minimum",
+      "prop"
+     ],
+     [
+      "P",
+      "let worstFrameIndex: Int?",
+      "worstframeindex",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "VMAFReport",
+    "slug": "vmafreport",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "init(comparedFrameCount:vmafPerFrame:pooledMetrics:)",
+      "init(comparedframecount:vmafperframe:pooledmetrics:)",
+      "init"
+     ],
+     [
+      "M",
+      "init(from:)",
+      "init(from:)",
+      "init"
+     ],
+     [
+      "P",
+      "let comparedFrameCount: Int",
+      "comparedframecount",
+      "prop"
+     ],
+     [
+      "P",
+      "let vmafPerFrame: [Double]",
+      "vmafperframe",
+      "prop"
+     ],
+     [
+      "P",
+      "let pooledMetrics: QualityMetricSummary",
+      "pooledmetrics",
+      "prop"
+     ],
+     [
+      "E",
+      "CodingKeys",
+      "codingkeys",
+      "enum"
+     ],
+     [
+      "C",
+      "case frames",
+      "codingkeys/frames",
+      "case"
+     ],
+     [
+      "C",
+      "case pooledMetrics",
+      "codingkeys/pooledmetrics",
+      "case"
+     ]
+    ]
+   },
+   {
+    "name": "QualityMetricSummary",
+    "slug": "qualitymetricsummary",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let vmaf: Statistics?",
+      "vmaf",
+      "prop"
+     ],
+     [
+      "P",
+      "let psnrY: Statistics?",
+      "psnry",
+      "prop"
+     ],
+     [
+      "P",
+      "let ssim: Statistics?",
+      "ssim",
+      "prop"
+     ],
+     [
+      "S",
+      "Statistics",
+      "statistics",
+      "struct"
+     ],
+     [
+      "P",
+      "let mean: Double?",
+      "statistics/mean",
+      "prop"
+     ],
+     [
+      "E",
+      "CodingKeys",
+      "codingkeys",
+      "enum"
+     ],
+     [
+      "C",
+      "case vmaf",
+      "codingkeys/vmaf",
+      "case"
+     ],
+     [
+      "C",
+      "case psnrY",
+      "codingkeys/psnry",
+      "case"
+     ],
+     [
+      "C",
+      "case ssim",
+      "codingkeys/ssim",
+      "case"
+     ]
+    ]
+   },
+   {
+    "name": "FrameQuantizationSample",
+    "slug": "framequantizationsample",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let encodeOrder: Int",
+      "encodeorder",
+      "prop"
+     ],
+     [
+      "P",
+      "let pictureOrderCount: Int",
+      "pictureordercount",
+      "prop"
+     ],
+     [
+      "P",
+      "let frameType: String",
+      "frametype",
+      "prop"
+     ],
+     [
+      "P",
+      "let qp: Double",
+      "qp",
+      "prop"
+     ],
+     [
+      "P",
+      "var displayOrder",
+      "displayorder",
+      "prop"
+     ],
+     [
+      "P",
+      "var id: Int",
+      "id",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "FrameQuantizationParser",
+    "slug": "framequantizationparser",
+    "letter": "E",
+    "members": [
+     [
+      "M",
+      "static func inDisplayOrder(_:)",
+      "indisplayorder(_:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func parseH264DebugLog(_:)",
+      "parseh264debuglog(_:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func parseHEVCCSV(at:)",
+      "parsehevccsv(at:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "FrameSizeStatistics",
+    "slug": "framesizestatistics",
+    "letter": "E",
+    "members": [
+     [
+      "M",
+      "static func bitratePerSecondKbps(frameSizes:framesPerSecond:)",
+      "bitratepersecondkbps(framesizes:framespersecond:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "VideoFrameTypeSummary",
+    "slug": "videoframetypesummary",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "init(frameTypes:)",
+      "init(frametypes:)",
+      "init"
+     ],
+     [
+      "P",
+      "let iFrames: Int",
+      "iframes",
+      "prop"
+     ],
+     [
+      "P",
+      "let pFrames: Int",
+      "pframes",
+      "prop"
+     ],
+     [
+      "P",
+      "let bFrames: Int",
+      "bframes",
+      "prop"
+     ],
+     [
+      "P",
+      "let otherFrames: Int",
+      "otherframes",
+      "prop"
+     ],
+     [
+      "P",
+      "var totalFrames: Int",
+      "totalframes",
+      "prop"
+     ],
+     [
+      "P",
+      "var iPercentage: Double",
+      "ipercentage",
+      "prop"
+     ],
+     [
+      "P",
+      "var pPercentage: Double",
+      "ppercentage",
+      "prop"
+     ],
+     [
+      "P",
+      "var bPercentage: Double",
+      "bpercentage",
+      "prop"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": {
+   "en": "Curves, BD-rate and report",
+   "it": "Curve, BD-rate e relazione",
+   "es": "Curvas, BD-rate e informe"
+  },
+  "types": [
+   {
+    "name": "QualityCurvePoint",
+    "slug": "qualitycurvepoint",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let id: UUID",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "let bitrateKbps: Double",
+      "bitratekbps",
+      "prop"
+     ],
+     [
+      "P",
+      "let value: Double",
+      "value",
+      "prop"
+     ],
+     [
+      "P",
+      "let settings: EncodingSettings",
+      "settings",
+      "prop"
+     ],
+     [
+      "P",
+      "var series: CurveKey",
+      "series",
+      "prop"
+     ],
+     [
+      "P",
+      "var seriesName: String",
+      "seriesname",
+      "prop"
+     ],
+     [
+      "P",
+      "var target: String",
+      "target",
+      "prop"
+     ],
+     [
+      "P",
+      "var targetKbps: Double?",
+      "targetkbps",
+      "prop"
+     ],
+     [
+      "P",
+      "var isOffTarget: Bool",
+      "isofftarget",
+      "prop"
+     ],
+     [
+      "P",
+      "var targetDeviationPercent: Double?",
+      "targetdeviationpercent",
+      "prop"
+     ],
+     [
+      "P",
+      "let offTargetTolerance",
+      "offtargettolerance",
+      "sprop"
+     ]
+    ]
+   },
+   {
+    "name": "QualityCurveGroup",
+    "slug": "qualitycurvegroup",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let id: String",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "let sourceName: String",
+      "sourcename",
+      "prop"
+     ],
+     [
+      "P",
+      "let points: [QualityCurvePoint]",
+      "points",
+      "prop"
+     ],
+     [
+      "P",
+      "let analyses: [VideoQualityAnalysisResult]",
+      "analyses",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "QualityCurveGroupBuilder",
+    "slug": "qualitycurvegroupbuilder",
+    "letter": "E",
+    "members": [
+     [
+      "M",
+      "static func build(results:experiments:metric:)",
+      "build(results:experiments:metric:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "QualityCurveMetric",
+    "slug": "qualitycurvemetric",
+    "letter": "E",
+    "members": [
+     [
+      "C",
+      "case vmaf",
+      "vmaf",
+      "case"
+     ],
+     [
+      "C",
+      "case psnrY",
+      "psnry",
+      "case"
+     ],
+     [
+      "C",
+      "case ssim",
+      "ssim",
+      "case"
+     ],
+     [
+      "P",
+      "var id: String",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "var title: String",
+      "title",
+      "prop"
+     ],
+     [
+      "P",
+      "var axisTitle: String",
+      "axistitle",
+      "prop"
+     ],
+     [
+      "M",
+      "func value(from:)",
+      "value(from:)",
+      "func"
+     ],
+     [
+      "M",
+      "func formatted(_:)",
+      "formatted(_:)",
+      "func"
+     ]
+    ]
+   },
+   {
+    "name": "BDRate",
+    "slug": "bdrate",
+    "letter": "E",
+    "members": [
+     [
+      "P",
+      "let minimumPointCount",
+      "minimumpointcount",
+      "sprop"
+     ],
+     [
+      "M",
+      "static func comparisons(of:)",
+      "comparisons(of:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func percent(reference:test:)",
+      "percent(reference:test:)",
+      "sfunc"
+     ],
+     [
+      "S",
+      "Point",
+      "point",
+      "struct"
+     ],
+     [
+      "P",
+      "let bitrateKbps: Double",
+      "point/bitratekbps",
+      "prop"
+     ],
+     [
+      "P",
+      "let quality: Double",
+      "point/quality",
+      "prop"
+     ],
+     [
+      "S",
+      "Comparison",
+      "comparison",
+      "struct"
+     ],
+     [
+      "P",
+      "let series: CurveKey",
+      "comparison/series",
+      "prop"
+     ],
+     [
+      "P",
+      "let reference: CurveKey",
+      "comparison/reference",
+      "prop"
+     ],
+     [
+      "P",
+      "let seriesName: String",
+      "comparison/seriesname",
+      "prop"
+     ],
+     [
+      "P",
+      "let referenceName: String",
+      "comparison/referencename",
+      "prop"
+     ],
+     [
+      "P",
+      "let percent: Double?",
+      "comparison/percent",
+      "prop"
+     ],
+     [
+      "P",
+      "let reason: String?",
+      "comparison/reason",
+      "prop"
+     ],
+     [
+      "S",
+      "MonotoneCurve",
+      "monotonecurve",
+      "struct"
+     ],
+     [
+      "M",
+      "init(points:)",
+      "monotonecurve/init(points:)",
+      "init"
+     ],
+     [
+      "M",
+      "func value(at:)",
+      "monotonecurve/value(at:)",
+      "func"
+     ],
+     [
+      "M",
+      "func integral(from:to:)",
+      "monotonecurve/integral(from:to:)",
+      "func"
+     ]
+    ]
+   },
+   {
+    "name": "QualityInsights",
+    "slug": "qualityinsights",
+    "letter": "E",
+    "members": [
+     [
+      "P",
+      "let goodVMAF",
+      "goodvmaf",
+      "sprop"
+     ],
+     [
+      "P",
+      "let bestEncodingCriterion",
+      "bestencodingcriterion",
+      "sprop"
+     ],
+     [
+      "M",
+      "static func usablePoints(_:)",
+      "usablepoints(_:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func ranking(of:)",
+      "ranking(of:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func hasNoCommonTargets(_:)",
+      "hasnocommontargets(_:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func bestEncoding(of:)",
+      "bestencoding(of:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func shortSeriesNames(_:)",
+      "shortseriesnames(_:)",
+      "sfunc"
+     ],
+     [
+      "S",
+      "RankedSeries",
+      "rankedseries",
+      "struct"
+     ],
+     [
+      "P",
+      "let series: CurveKey",
+      "rankedseries/series",
+      "prop"
+     ],
+     [
+      "P",
+      "let settings: EncodingSettings",
+      "rankedseries/settings",
+      "prop"
+     ],
+     [
+      "P",
+      "let meanVMAF: Double",
+      "rankedseries/meanvmaf",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "ReportBuilder",
+    "slug": "reportbuilder",
+    "letter": "E",
+    "members": [
+     [
+      "M",
+      "static func report(sourceName:item:document:fileFingerprint:experiments:analyses:audioExperiments:)",
+      "report(sourcename:item:document:filefingerprint:experiments:analyses:audioexperiments:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "AnalysisReport",
+    "slug": "analysisreport",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let sourceName: String",
+      "sourcename",
+      "prop"
+     ],
+     [
+      "P",
+      "let createdAt: Date",
+      "createdat",
+      "prop"
+     ],
+     [
+      "P",
+      "var sections: [ReportSection]",
+      "sections",
+      "prop"
+     ],
+     [
+      "P",
+      "var recommendation: String?",
+      "recommendation",
+      "prop"
+     ],
+     [
+      "P",
+      "var recommendationCriterion: String?",
+      "recommendationcriterion",
+      "prop"
+     ],
+     [
+      "P",
+      "var markdown: String",
+      "markdown",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "ReportSection",
+    "slug": "reportsection",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let title: String",
+      "title",
+      "prop"
+     ],
+     [
+      "P",
+      "var paragraphs: [String]",
+      "paragraphs",
+      "prop"
+     ],
+     [
+      "P",
+      "var tables: [ReportTable]",
+      "tables",
+      "prop"
+     ],
+     [
+      "P",
+      "var id: String",
+      "id",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "ReportTable",
+    "slug": "reporttable",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var title: String?",
+      "title",
+      "prop"
+     ],
+     [
+      "P",
+      "let headers: [String]",
+      "headers",
+      "prop"
+     ],
+     [
+      "P",
+      "let rows: [[String]]",
+      "rows",
+      "prop"
+     ],
+     [
+      "P",
+      "var note: String?",
+      "note",
+      "prop"
+     ],
+     [
+      "P",
+      "var markdown: String",
+      "markdown",
+      "prop"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": {
+   "en": "Search",
+   "it": "Ricerca",
+   "es": "Búsqueda"
+  },
+  "types": [
+   {
+    "name": "ExperimentSearch",
+    "slug": "experimentsearch",
+    "letter": "E",
+    "members": [
+     [
+      "P",
+      "var isAppleIntelligenceAvailable: Bool",
+      "isappleintelligenceavailable",
+      "sprop"
+     ],
+     [
+      "P",
+      "var languageModelDetail: String",
+      "languagemodeldetail",
+      "sprop"
+     ],
+     [
+      "P",
+      "var unavailableReason: String",
+      "unavailablereason",
+      "sprop"
+     ],
+     [
+      "M",
+      "static func interpret(_:sourceNames:)",
+      "interpret(_:sourcenames:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func reconciled(_:query:sourceNames:)",
+      "reconciled(_:query:sourcenames:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func phrase(for:sourceNames:)",
+      "phrase(for:sourcenames:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func resembles(_:_:)",
+      "resembles(_:_:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func normalized(_:)",
+      "normalized(_:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func tokens(of:)",
+      "tokens(of:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func identifyingWord(of:among:)",
+      "identifyingword(of:among:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func rewrite(_:sourceNames:)",
+      "rewrite(_:sourcenames:)",
+      "sfunc"
+     ],
+     [
+      "S",
+      "Interpretation",
+      "interpretation",
+      "struct"
+     ],
+     [
+      "P",
+      "var filter",
+      "interpretation/filter",
+      "prop"
+     ],
+     [
+      "P",
+      "var unknownWords: [String]",
+      "interpretation/unknownwords",
+      "prop"
+     ],
+     [
+      "P",
+      "var isComplete: Bool",
+      "interpretation/iscomplete",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "ExperimentSearchFilter",
+    "slug": "experimentsearchfilter",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var sourceName: String?",
+      "sourcename",
+      "prop"
+     ],
+     [
+      "P",
+      "var codec: VideoCodec?",
+      "codec",
+      "prop"
+     ],
+     [
+      "P",
+      "var backend: EncodingBackend?",
+      "backend",
+      "prop"
+     ],
+     [
+      "P",
+      "var minimumBitrateKbps: Double?",
+      "minimumbitratekbps",
+      "prop"
+     ],
+     [
+      "P",
+      "var maximumBitrateKbps: Double?",
+      "maximumbitratekbps",
+      "prop"
+     ],
+     [
+      "P",
+      "var minimumMeanVMAF: Double?",
+      "minimummeanvmaf",
+      "prop"
+     ],
+     [
+      "P",
+      "var maximumMeanVMAF: Double?",
+      "maximummeanvmaf",
+      "prop"
+     ],
+     [
+      "P",
+      "var minimumLowestVMAF: Double?",
+      "minimumlowestvmaf",
+      "prop"
+     ],
+     [
+      "P",
+      "var maximumLowestVMAF: Double?",
+      "maximumlowestvmaf",
+      "prop"
+     ],
+     [
+      "P",
+      "var isEmpty: Bool",
+      "isempty",
+      "prop"
+     ],
+     [
+      "P",
+      "var needsAnalysis: Bool",
+      "needsanalysis",
+      "prop"
+     ],
+     [
+      "P",
+      "var labels: [Tag]",
+      "labels",
+      "prop"
+     ],
+     [
+      "M",
+      "func remove(_:)",
+      "remove(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func matches(settings:sourceName:measuredKbps:meanVMAF:lowestVMAF:)",
+      "matches(settings:sourcename:measuredkbps:meanvmaf:lowestvmaf:)",
+      "func"
+     ],
+     [
+      "E",
+      "Field",
+      "field",
+      "enum"
+     ],
+     [
+      "C",
+      "case source",
+      "field/source",
+      "case"
+     ],
+     [
+      "C",
+      "case codec",
+      "field/codec",
+      "case"
+     ],
+     [
+      "C",
+      "case backend",
+      "field/backend",
+      "case"
+     ],
+     [
+      "C",
+      "case minimumBitrate",
+      "field/minimumbitrate",
+      "case"
+     ],
+     [
+      "C",
+      "case maximumBitrate",
+      "field/maximumbitrate",
+      "case"
+     ],
+     [
+      "C",
+      "case minimumMeanVMAF",
+      "field/minimummeanvmaf",
+      "case"
+     ],
+     [
+      "C",
+      "case maximumMeanVMAF",
+      "field/maximummeanvmaf",
+      "case"
+     ],
+     [
+      "C",
+      "case minimumLowestVMAF",
+      "field/minimumlowestvmaf",
+      "case"
+     ],
+     [
+      "C",
+      "case maximumLowestVMAF",
+      "field/maximumlowestvmaf",
+      "case"
+     ],
+     [
+      "S",
+      "Tag",
+      "tag",
+      "struct"
+     ],
+     [
+      "P",
+      "let field: Field",
+      "tag/field",
+      "prop"
+     ],
+     [
+      "P",
+      "let text: String",
+      "tag/text",
+      "prop"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": {
+   "en": "Window sections",
+   "it": "Sezioni della finestra",
+   "es": "Secciones de la ventana"
+  },
+  "types": [
+   {
+    "name": "SystemView",
+    "slug": "systemview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "LibraryView",
+    "slug": "libraryview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "SourceDetailView",
+    "slug": "sourcedetailview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "MediaDetailsView",
+    "slug": "mediadetailsview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let url: URL",
+      "url",
+      "prop"
+     ],
+     [
+      "P",
+      "let document: FFprobeDocument",
+      "document",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "ExperimentsView",
+    "slug": "experimentsview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let onShowAnalysis: (UUID) -> Void",
+      "onshowanalysis",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "AnalysisView",
+    "slug": "analysisview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var analysisToShowID: UUID?",
+      "analysistoshowid",
+      "prop"
+     ],
+     [
+      "P",
+      "let onShowReport: (UUID) -> Void",
+      "onshowreport",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ],
+     [
+      "P",
+      "var guideMarkdown: String",
+      "guidemarkdown",
+      "sprop"
+     ]
+    ]
+   },
+   {
+    "name": "AudioView",
+    "slug": "audioview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let onShowReport: (UUID) -> Void",
+      "onshowreport",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "AudioPreviewPlayer",
+    "slug": "audiopreviewplayer",
+    "letter": "C",
+    "members": [
+     [
+      "P",
+      "var playing: Track?",
+      "playing",
+      "prop"
+     ],
+     [
+      "P",
+      "var loading: Track?",
+      "loading",
+      "prop"
+     ],
+     [
+      "M",
+      "func play(_:url:clip:)",
+      "play(_:url:clip:)",
+      "func"
+     ],
+     [
+      "M",
+      "func stop()",
+      "stop()",
+      "func"
+     ],
+     [
+      "E",
+      "Track",
+      "track",
+      "enum"
+     ],
+     [
+      "C",
+      "case encoded(_:)",
+      "track/encoded(_:)",
+      "case"
+     ],
+     [
+      "C",
+      "case original(_:)",
+      "track/original(_:)",
+      "case"
+     ]
+    ]
+   },
+   {
+    "name": "ReportView",
+    "slug": "reportview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "SearchView",
+    "slug": "searchview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let onShowAnalysis: (UUID) -> Void",
+      "onshowanalysis",
+      "prop"
+     ],
+     [
+      "P",
+      "let onShowReport: (UUID) -> Void",
+      "onshowreport",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": {
+   "en": "Charts and shared components",
+   "it": "Grafici e componenti condivisi",
+   "es": "Gráficos y componentes compartidos"
+  },
+  "types": [
+   {
+    "name": "QualityCurveChartView",
+    "slug": "qualitycurvechartview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let group: QualityCurveGroup",
+      "group",
+      "prop"
+     ],
+     [
+      "P",
+      "let metric: QualityCurveMetric",
+      "metric",
+      "prop"
+     ],
+     [
+      "P",
+      "var chartHeight: CGFloat",
+      "chartheight",
+      "prop"
+     ],
+     [
+      "P",
+      "var onEnlarge: (() -> Void)?",
+      "onenlarge",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "FrameTimelineView",
+    "slug": "frametimelineview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let vmaf: [Double]",
+      "vmaf",
+      "prop"
+     ],
+     [
+      "P",
+      "var quantization: [FrameQuantizationSample]",
+      "quantization",
+      "prop"
+     ],
+     [
+      "P",
+      "var frameSizes: [Int]",
+      "framesizes",
+      "prop"
+     ],
+     [
+      "P",
+      "var frameTypes: String",
+      "frametypes",
+      "prop"
+     ],
+     [
+      "P",
+      "var framesPerSecond: Double?",
+      "framespersecond",
+      "prop"
+     ],
+     [
+      "P",
+      "var startSeconds: Double",
+      "startseconds",
+      "prop"
+     ],
+     [
+      "P",
+      "var onSelectFrame: ((Int) -> Void)?",
+      "onselectframe",
+      "prop"
+     ],
+     [
+      "P",
+      "var heightScale: CGFloat",
+      "heightscale",
+      "prop"
+     ],
+     [
+      "P",
+      "var onEnlarge: (() -> Void)?",
+      "onenlarge",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "FrameQuantizationView",
+    "slug": "framequantizationview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let samples: [FrameQuantizationSample]",
+      "samples",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "FrameComparisonView",
+    "slug": "framecomparisonview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let comparison: FrameComparison",
+      "comparison",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "FrameComparison",
+    "slug": "framecomparison",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let id",
+      "id",
+      "prop"
+     ],
+     [
+      "P",
+      "let frameIndex: Int",
+      "frameindex",
+      "prop"
+     ],
+     [
+      "P",
+      "let vmaf: Double",
+      "vmaf",
+      "prop"
+     ],
+     [
+      "P",
+      "let isWorst: Bool",
+      "isworst",
+      "prop"
+     ],
+     [
+      "P",
+      "let original: NSImage",
+      "original",
+      "prop"
+     ],
+     [
+      "P",
+      "let encoded: NSImage",
+      "encoded",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "FrameDetailsReader",
+    "slug": "framedetailsreader",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let result: VideoQualityAnalysisResult",
+      "result",
+      "prop"
+     ],
+     [
+      "P",
+      "let content: (AppViewModel.FrameDetails?) -> Content",
+      "content",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "LogBitrateAxis",
+    "slug": "logbitrateaxis",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "init(bitratesKbps:)",
+      "init(bitrateskbps:)",
+      "init"
+     ],
+     [
+      "P",
+      "let domain: ClosedRange<Double>",
+      "domain",
+      "prop"
+     ],
+     [
+      "P",
+      "let ticks: [Double]",
+      "ticks",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "ChartTooltip",
+    "slug": "charttooltip",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let lines: [String]",
+      "lines",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "ChartPointerOverlay",
+    "slug": "chartpointeroverlay",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let proxy: ChartProxy",
+      "proxy",
+      "prop"
+     ],
+     [
+      "P",
+      "let onHover: (CGPoint?) -> Void",
+      "onhover",
+      "prop"
+     ],
+     [
+      "P",
+      "var onClick: ((CGPoint) -> Void)?",
+      "onclick",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ],
+     [
+      "M",
+      "static func nearestIndex(to:among:maximumDistance:)",
+      "nearestindex(to:among:maximumdistance:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "EnlargeChartButton",
+    "slug": "enlargechartbutton",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let action: () -> Void",
+      "action",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "QualitySummaryView",
+    "slug": "qualitysummaryview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let result: VideoQualityAnalysisResult",
+      "result",
+      "prop"
+     ],
+     [
+      "P",
+      "let onShowAnalysis: () -> Void",
+      "onshowanalysis",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "QualityMetricsRow",
+    "slug": "qualitymetricsrow",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let summary: QualityMetricSummary",
+      "summary",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "QualityMetricView",
+    "slug": "qualitymetricview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let title: String",
+      "title",
+      "prop"
+     ],
+     [
+      "P",
+      "let value: Double?",
+      "value",
+      "prop"
+     ],
+     [
+      "P",
+      "let decimals: Int",
+      "decimals",
+      "prop"
+     ],
+     [
+      "P",
+      "var suffix",
+      "suffix",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "MetadataRow",
+    "slug": "metadatarow",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "init(_:_:)",
+      "init(_:_:)",
+      "init"
+     ],
+     [
+      "P",
+      "let title: String",
+      "title",
+      "prop"
+     ],
+     [
+      "P",
+      "let value: String",
+      "value",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "FlowLayout",
+    "slug": "flowlayout",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var spacing: CGFloat",
+      "spacing",
+      "prop"
+     ],
+     [
+      "M",
+      "func sizeThatFits(proposal:subviews:cache:)",
+      "sizethatfits(proposal:subviews:cache:)",
+      "func"
+     ],
+     [
+      "M",
+      "func placeSubviews(in:proposal:subviews:cache:)",
+      "placesubviews(in:proposal:subviews:cache:)",
+      "func"
+     ]
+    ]
+   },
+   {
+    "name": "ChartWindowView",
+    "slug": "chartwindowview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let request: ChartWindowRequest?",
+      "request",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "ChartWindowRequest",
+    "slug": "chartwindowrequest",
+    "letter": "E",
+    "members": [
+     [
+      "C",
+      "case curves(groupID:metric:)",
+      "curves(groupid:metric:)",
+      "case"
+     ],
+     [
+      "C",
+      "case timeline(analysisID:)",
+      "timeline(analysisid:)",
+      "case"
+     ]
+    ]
+   },
+   {
+    "name": "QueueToolbarIndicator",
+    "slug": "queuetoolbarindicator",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "QueueStatusView",
+    "slug": "queuestatusview",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "ClipEditor",
+    "slug": "clipeditor",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "var clip: ClipRange?",
+      "clip",
+      "prop"
+     ],
+     [
+      "P",
+      "var sourceDuration: Double?",
+      "sourceduration",
+      "prop"
+     ],
+     [
+      "P",
+      "var body: some View",
+      "body",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "MediaValueFormatter",
+    "slug": "mediavalueformatter",
+    "letter": "E",
+    "members": [
+     [
+      "M",
+      "static func duration(_:)",
+      "duration(_:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func timecode(_:)",
+      "timecode(_:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func bytes(_:)",
+      "bytes(_:)",
+      "sfunc"
+     ],
+     [
+      "M",
+      "static func bitRate(_:)",
+      "bitrate(_:)",
+      "sfunc"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": {
+   "en": "Saving",
+   "it": "Salvataggio",
+   "es": "Guardado"
+  },
+  "types": [
+   {
+    "name": "JSONStore",
+    "slug": "jsonstore",
+    "letter": "C",
+    "members": [
+     [
+      "M",
+      "init(fileName:directory:)",
+      "init(filename:directory:)",
+      "init"
+     ],
+     [
+      "P",
+      "let fileName: String",
+      "filename",
+      "prop"
+     ],
+     [
+      "P",
+      "let directory: URL",
+      "directory",
+      "prop"
+     ],
+     [
+      "P",
+      "var isReadOnly",
+      "isreadonly",
+      "prop"
+     ],
+     [
+      "P",
+      "var currentSchemaVersion: Int",
+      "currentschemaversion",
+      "sprop"
+     ],
+     [
+      "M",
+      "func load()",
+      "load()",
+      "func"
+     ],
+     [
+      "M",
+      "func loadReport()",
+      "loadreport()",
+      "func"
+     ],
+     [
+      "M",
+      "func preventSaving()",
+      "preventsaving()",
+      "func"
+     ],
+     [
+      "M",
+      "func save(_:)",
+      "save(_:)",
+      "func"
+     ],
+     [
+      "S",
+      "LoadReport",
+      "loadreport",
+      "struct"
+     ],
+     [
+      "P",
+      "var elements: [Element]",
+      "loadreport/elements",
+      "prop"
+     ],
+     [
+      "P",
+      "var schemaVersion: Int",
+      "loadreport/schemaversion",
+      "prop"
+     ],
+     [
+      "P",
+      "var warning: String?",
+      "loadreport/warning",
+      "prop"
+     ],
+     [
+      "P",
+      "var data: Data?",
+      "loadreport/data",
+      "prop"
+     ]
+    ]
+   },
+   {
+    "name": "PersistenceTransaction",
+    "slug": "persistencetransaction",
+    "letter": "S",
+    "members": [
+     [
+      "M",
+      "func save(_:in:previous:)",
+      "save(_:in:previous:)",
+      "func"
+     ],
+     [
+      "M",
+      "static func perform(_:)",
+      "perform(_:)",
+      "sfunc"
+     ]
+    ]
+   },
+   {
+    "name": "FrameDataStore",
+    "slug": "framedatastore",
+    "letter": "C",
+    "members": [
+     [
+      "M",
+      "init(directory:)",
+      "init(directory:)",
+      "init"
+     ],
+     [
+      "P",
+      "let directory: URL",
+      "directory",
+      "prop"
+     ],
+     [
+      "M",
+      "func saveAnalysisFrames(_:for:)",
+      "saveanalysisframes(_:for:)",
+      "func"
+     ],
+     [
+      "M",
+      "func saveQuantization(_:forExperiment:)",
+      "savequantization(_:forexperiment:)",
+      "func"
+     ],
+     [
+      "M",
+      "func removeAnalysisFrames(_:)",
+      "removeanalysisframes(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func removeQuantization(forExperiment:)",
+      "removequantization(forexperiment:)",
+      "func"
+     ],
+     [
+      "M",
+      "func hasAnalysisFrames(_:)",
+      "hasanalysisframes(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func analysisFrames(_:)",
+      "analysisframes(_:)",
+      "func"
+     ],
+     [
+      "M",
+      "func quantization(forExperiment:)",
+      "quantization(forexperiment:)",
+      "func"
+     ]
+    ]
+   },
+   {
+    "name": "StorageLocation",
+    "slug": "storagelocation",
+    "letter": "E",
+    "members": [
+     [
+      "P",
+      "var defaultDirectory: URL",
+      "defaultdirectory",
+      "sprop"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": {
+   "en": "Other types",
+   "it": "Altri tipi",
+   "es": "Otros tipos"
+  },
+  "types": [
+   {
+    "name": "OutputReplacedError",
+    "slug": "outputreplacederror",
+    "letter": "S",
+    "members": [
+     [
+      "P",
+      "let fileName: String",
+      "filename",
+      "prop"
+     ],
+     [
+      "P",
+      "let underlying: Error",
+      "underlying",
+      "prop"
+     ],
+     [
+      "P",
+      "var errorDescription: String?",
+      "errordescription",
+      "prop"
+     ]
+    ]
+   }
+  ]
+ }
+]

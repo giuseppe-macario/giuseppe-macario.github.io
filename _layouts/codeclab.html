@@ -1,0 +1,62 @@
+{%- comment -%}
+Le pagine di CodecLab, con l'aspetto di DocC. Il testo fino al primo titolo sta in alto, con il nome del tipo.
+Nel front matter: kind, il genere di tipo Swift (app per la pagina principale), e source, il codice su GitHub.
+{%- endcomment -%}
+{%- assign ui = site.data.ui[page.lang] -%}
+{%- assign root = "/CodecLab/" | append: page.lang | append: "/" -%}
+{%- assign intro = content | split: "<h2>" | first -%}
+{%- capture software %}"@type": "SoftwareApplication",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "macOS 26 or later",
+      "softwareRequirements": "FFmpeg",
+      "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"},
+      "copyrightHolder": {"@type": "Person", "@id": "{{ site.url }}/#person", "name": {{ site.name | jsonify }}, "url": "{{ site.url }}/"},
+      "copyrightYear": 2026,
+      "sameAs": ["https://github.com/giuseppe-macario/CodecLab"]{% endcapture -%}
+{%- assign kind = ui[page.kind] -%}
+{% include docs_head.html project="CodecLab" css="docc.css" type="SoftwareApplication" software=software kind=kind %}
+<body>
+<a class="skip" href="#doc-content">{{ ui.skip }}</a>
+<header class="bar">
+<button type="button" id="nav-toggle" aria-controls="navigator" aria-expanded="false" aria-label="{{ ui.toggle }}"><svg viewBox="0 0 14 14" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M6.533 1.867h-6.533v10.267h14v-10.267zM0.933 11.2v-8.4h4.667v8.4zM13.067 11.2h-6.533v-8.4h6.533z"/><path d="M1.867 5.133h2.8v.933h-2.8zM1.867 7.933h2.8v.933h-2.8z"/></svg></button>
+<a href="{{ root }}">{{ ui.docs }}</a>
+<nav aria-label="{{ ui.language }}">{% include docs_languages.html %}</nav>
+</header>
+<div class="layout">
+<nav id="navigator" aria-label="{{ ui.navigator }}" data-index="/CodecLab/index.json">
+<div class="tree">
+<a class="root" href="{{ root }}"{% if page.url == root %} aria-current="page"{% endif %}>CodecLab</a>
+{% for topic in site.data.codeclab -%}
+<div class="group"><p>{{ topic.name[page.lang] | escape }}</p><ul>
+{% for t in topic.types -%}
+<li><a class="{{ t.letter }}" href="{{ root }}{{ t.slug }}/"{% if t.name == page.title %} aria-current="page"{% endif %}>{{ t.name }}</a>
+{%- if t.name == page.title and t.members.size > 0 %}<ul>{% assign kind = "" %}{% for m in t.members %}{% if m[3] != kind %}{% assign kind = m[3] %}<li><p>{{ ui[kind] }}</p></li>{% endif %}<li><a class="{{ m[0] }}" href="#{{ m[2] }}">{{ m[1] | escape }}</a></li>{% endfor %}</ul>{% endif %}</li>
+{% endfor -%}
+</ul></div>
+{% endfor -%}
+</div>
+<div class="filter"><input type="search" placeholder="{{ ui.filter }}" aria-label="{{ ui.filter }}" autocomplete="off" spellcheck="false"><p class="hidden" role="status" data-one="{{ ui.result }}" data-many="{{ ui.results }}"></p></div>
+</nav>
+<main id="doc-content">
+<div class="hero{% if page.url == root %} root{% endif %}">
+{% if page.url == root -%}
+<svg class="icon" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3.39,9l3.16,1.84.47.28.47-.28L10.61,9l.45.26,1.08.63L7,12.91l-5.16-3,1.08-.64L3.39,9M7,0,0,4.1,2.47,5.55,0,7,2.47,8.44,0,9.9,7,14l7-4.1L11.53,8.45,14,7,11.53,5.56,14,4.1ZM7,7.12,5.87,6.45l-1.54-.9L3.39,5,1.85,4.1,7,1.08l5.17,3L10.6,5l-.93.55-1.54.91ZM7,10,3.39,7.9,1.85,7,3.4,6.09,4.94,7,7,8.2,9.06,7,10.6,6.1,12.15,7l-1.55.9Z"/></svg>
+{% else -%}
+<nav aria-label="{{ ui.path }}"><ol class="crumbs"><li><a href="{{ root }}">CodecLab</a></li><li aria-current="page">{{ page.title }}</li></ol></nav>
+{% endif -%}
+<p class="kind">{{ ui[page.kind] }}</p>
+<h1>{{ page.title }}</h1>
+{{ intro }}
+{%- if page.source %}<p class="source"><a href="{{ page.source }}">{{ ui.source_of }}{{ page.title }}</a></p>{% endif %}
+</div>
+<div class="content">
+{{ content | remove_first: intro }}
+</div>
+</main>
+</div>
+<footer><p>{% include docs_copyright.html project="CodecLab" %}</p>
+<fieldset class="scheme"><legend class="hidden">{{ ui.scheme }}</legend><label><input type="radio" name="scheme" value="light"><span>{{ ui.light }}</span></label><label><input type="radio" name="scheme" value="dark"><span>{{ ui.dark }}</span></label><label><input type="radio" name="scheme" value="auto"><span>{{ ui.auto }}</span></label></fieldset>
+</footer>
+{% include statcounter.html %}
+</body>
+</html>

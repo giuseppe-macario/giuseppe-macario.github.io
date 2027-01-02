@@ -1,0 +1,7 @@
+{%- comment -%} Il menu delle lingue; docs.js ricorda quella scelta, come la pagina principale {%- endcomment -%}
+{%- assign here = "/" | append: page.lang | append: "/" -%}
+<ul class="lang"{% if include.label %} aria-label="{{ include.label }}"{% endif %}>
+{%- for l in site.languages %}{% assign other = "/" | append: l.code | append: "/" -%}
+<li><a href="{{ page.url | replace_first: here, other }}" hreflang="{{ l.code }}" lang="{{ l.code }}"{% if l.code == page.lang %} aria-current="true"{% endif %}>{{ l.name }}</a></li>
+{%- endfor -%}
+</ul>

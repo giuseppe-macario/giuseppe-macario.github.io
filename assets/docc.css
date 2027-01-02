@@ -1,0 +1,136 @@
+/* Documentazione di CodecLab: l'aspetto di DocC, la documentazione di Apple (misure e colori di Swift-DocC-Render, licenza Apache 2.0) */
+:root{--bar:52px;color-scheme:light dark;--bg:light-dark(#fff,#000);--fg:light-dark(#000,#fff);--muted:light-dark(#666,#ccc);--line:light-dark(#ccc,#555);--code:light-dark(#f7f7f7,#161616);--hover:light-dark(#f0f0f0,#424242);--hero:light-dark(#f0f0f0,#2a2a2a);--icon:light-dark(#dadada,#454545);--link:light-dark(#36f,#09f);--keyword:light-dark(#ad3da4,#ff7ab2);--type:light-dark(#703daa,#dabaff);--string:light-dark(#d12f1b,#ff8170);--number:light-dark(#272ad8,#d9c97c)}
+[data-scheme=light]{color-scheme:light}
+[data-scheme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/25px "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-wrap:break-word}
+a{color:var(--link)}
+a:hover{text-decoration:none}
+:focus-visible{outline:4px solid light-dark(#007dfa99,#0f79c5cc);outline-offset:1px}
+p,ul,ol,pre,dl{margin:.8em 0 0}
+.hidden{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;z-index:3}
+.skip:focus{left:8px;top:8px;padding:4px 12px;background:var(--bg)}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;min-height:var(--bar);padding:0 22px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>a{color:inherit;font-size:21px;font-weight:600;text-decoration:none}
+.bar button{display:flex;margin:0 7px 0 -4px;padding:4px;background:none;border:0;color:inherit;cursor:pointer}
+.bar nav{margin-left:auto}
+.lang{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 18px;margin:0 0 0 auto;padding:0;list-style:none;font-size:14px}
+.lang a{color:inherit;text-decoration:none}
+.lang a:hover{text-decoration:underline}
+.lang [aria-current]{font-weight:600}
+.layout{display:flex;min-height:calc(100vh - var(--bar))}
+#navigator{position:sticky;top:var(--bar);display:flex;flex-direction:column;flex:none;width:clamp(400px,30vw,543px);height:calc(100vh - var(--bar));border-right:1px solid var(--line)}
+.collapsed #navigator{display:none}
+.tree{flex:1;padding:10px 20px 20px;overflow:auto;overscroll-behavior:contain}
+.tree ul{margin:0;padding:0;list-style:none}
+.tree ul ul a{padding-left:35px}
+.tree a{display:block;padding:5px 10px 5px 20px;border-radius:4px;color:inherit;text-decoration:none}
+.tree a:hover,.tree [aria-current]{background:var(--hover)}
+.tree [aria-current]{font-weight:600}
+.tree .root{padding:7px 10px 7px 20px;font-size:19px;font-weight:600}
+.tree p{margin:0;padding:5px 20px;color:var(--muted);font-weight:600}
+.tree ul ul p{padding-left:35px}
+.tree li a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree li a::before{content:attr(class)/"";display:inline-block;box-sizing:border-box;margin-right:7px;vertical-align:1px;width:17px;height:17px;border:1px solid var(--muted);color:var(--muted);font:700 10px/15px "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:center;letter-spacing:-.5px}
+.filter{padding:15px 20px;border-top:1px solid var(--line)}
+.filter input{width:100%;height:40px;padding:0 12px 0 35px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='%23777'%3E%3Cpath d='M1 3h12v1H1zM2 6.5h10v1H2zM3 10h8v1H3z'/%3E%3C/svg%3E") 11px/14px no-repeat;border:1px solid #767676;border-radius:4px;color:inherit;font:inherit}
+.filter input::placeholder{color:var(--muted);opacity:1}
+main{flex:1;min-width:0}
+.hero,.content{max-width:1080px;margin:0 auto;padding:40px 80px}
+.root.hero{position:relative;max-width:none;padding:40px max(80px,50% - 460px);background:var(--hero);overflow:hidden}
+.root.hero>*{position:relative}
+.root.hero .icon{position:absolute;top:10px;right:25px;width:250px;height:250px;color:var(--icon)}
+.crumbs{display:flex;flex-wrap:wrap;margin:0 0 20px;padding:0;list-style:none;font-size:14px;line-height:20px}
+.crumbs a{color:inherit}
+.crumbs li+li::before{content:"/";margin:0 5px}
+.kind{margin:0 0 15px;color:var(--muted);font-size:21px}
+h1,h2,h3{font-weight:400;overflow-wrap:anywhere}
+h1{margin:0;font-size:40px;line-height:44px}
+.hero>h1+p{margin:12px 0 0;font-size:21px;line-height:29px}
+.hero pre{margin-top:40px}
+.source{font-size:14px;line-height:20px}
+.content{padding-top:0;padding-bottom:60px}
+.root+.content>h2:first-child{border-top:0}
+h2{margin:40px 0 0;padding-top:40px;border-top:1px solid var(--line);font-size:32px;line-height:36px}
+.content>h2:first-child{margin-top:0}
+h3{margin:1.6em 0 0;font-size:28px;line-height:32px}
+h4{margin:20px 0 0;font-size:17px;font-weight:600}
+code{font:.94em/1 Menlo,ui-monospace,monospace;overflow-wrap:anywhere}
+pre{padding:8px 14px;background:var(--code);border:1px solid var(--line);border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{display:block;font-size:15px;line-height:25px}
+/* I colori del codice: le classi di Rouge */
+pre a,.kt,.nc{color:var(--type)}
+.k,.kd,.kc,.kr{color:var(--keyword)}
+/* Il nome dichiarato e le etichette dei parametri (for url) sono neri, i nomi interni (url) grigi */
+.kd+.kt,.p+.k:has(+.nv){color:inherit}
+:is(.p+.k,.n,.nv)+.nv{color:light-dark(#404040,#aaa)}
+.s,.s1,.s2{color:var(--string)}
+.mi,.mf{color:var(--number)}
+/* I membri: titoli con l'ancora di un simbolo */
+h3:has(>a[id]){margin-top:32px;font-size:17px;line-height:25px}
+h2+h3:has(>a[id]){margin-top:24px}
+:is(h2,h3)>a[id]{text-decoration:none}
+h2>a[id]{color:inherit}
+:is(h2,h3)>a[id]:hover{text-decoration:underline}
+h3:has(>a[id])+div pre{margin-top:8px}
+/* Gli elenchi di voci con descrizione (due paragrafi per punto): parametri e, con un link, altri tipi */
+ul:has(>li>p+p){margin-left:17px;list-style:none}
+ul:has(>li>p+p)>li{margin:0 0 10px}
+li>p{margin:0}
+ul:has(>li>p+p)>li>p:first-child:not(:has(>a)){font-weight:600}
+li>p+p{padding-left:17px}
+ul:has(>li>p:first-child>a){margin:0}
+ul:has(>li>p:first-child>a)>li{margin:15px 0 0}
+li>p:first-child:has(>a){padding:5px 0}
+li>p:first-child:has(>a) code{font-size:17px}
+li>p:first-child>code:has(+a){margin-right:.35em;color:var(--muted)}
+li>p:first-child>a{text-decoration:none}
+li>p:first-child>a:hover{text-decoration:underline}
+li>p:first-child:has(>a)+p{padding-left:39px}
+h2+h3:not(:has(>a[id])):has(+ul>li>p>a),ul+h3:has(+ul>li>p>a){margin-top:40px;font-size:24px;line-height:28px}
+ul,ol{padding-left:0;margin-left:20px}
+li+li{margin-top:.8em}
+.tree li+li,.lang li+li,.crumbs li+li{margin-top:0}
+.crumbs,.tree ul{margin-left:0}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:20px 22px;border-top:1px solid var(--line);font-size:14px;line-height:20px}
+footer p{margin:0;color:var(--muted)}
+.scheme{display:flex;margin:0;padding:1px;border:1px solid var(--link);border-radius:4px;font-size:12px;line-height:16px}
+.scheme span{display:block;padding:3px 8px;border-radius:2px;color:var(--link);cursor:pointer}
+.scheme input{position:absolute;opacity:0}
+.scheme input:checked+span{background:light-dark(#36f,#06c);color:#fff}
+.scheme input:focus-visible+span{outline:2px solid var(--fg)}
+/* Come DocC: schermi medi (fino a 1250px) e piccoli (fino a 735px) */
+@media (max-width:1250px){
+.hero,.content{max-width:820px}
+.root.hero{padding:40px max(80px,50% - 330px)}
+h1{font-size:32px;line-height:36px}
+h2{font-size:28px;line-height:32px}
+h3:not(:has(>a[id])){font-size:24px;line-height:28px}
+h2+h3:not(:has(>a[id])):has(+ul>li>p>a),ul+h3:has(+ul>li>p>a){font-size:21px;line-height:25px}
+}
+@media (max-width:1023px){
+#navigator{position:fixed;z-index:1;inset:var(--bar) 0 0;width:auto;height:auto;background:var(--bg);border:0}
+html:not(.open) #navigator{display:none}
+.open body{overflow:hidden}
+}
+@media (max-width:735px){
+:root{--bar:48px}
+.hero>h1+p{margin-top:0}
+ul:has(>li>p+p),li>p:first-child:not(:has(>a))+p{margin-left:0;padding-left:0}
+.bar{padding:0 16px}
+.bar>a{font-size:17px}
+.lang{gap:0 12px}
+.hero,.content{padding-left:20px;padding-right:20px}
+.root.hero{padding:40px 20px}
+.root.hero .icon{display:none}
+.kind,.hero>h1+p{font-size:19px;line-height:27px}
+.kind{line-height:23px}
+h1{font-size:28px;line-height:32px}
+h2{font-size:24px;line-height:28px}
+h3:not(:has(>a[id])),h2+h3:not(:has(>a[id])):has(+ul>li>p>a),ul+h3:has(+ul>li>p>a){font-size:21px;line-height:25px}
+}
+@media (max-width:379px){.bar{padding:0 12px}.bar button{margin-right:3px}.bar>a{font-size:14px}.lang{gap:0 7px;font-size:12px}}
+@media (scripting:none){.bar button,.filter,.scheme{display:none}}
+@media print{#navigator,.bar,.scheme,.skip{display:none}}

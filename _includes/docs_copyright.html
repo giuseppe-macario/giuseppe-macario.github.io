@@ -1,0 +1,2 @@
+{%- assign lang = site.languages | where: "code", page.lang | first -%}
+© <a rel="author" href="{{ lang.path }}">{{ site.name }}</a> · <a href="https://github.com/giuseppe-macario/{{ include.project }}/blob/main/LICENSE">{{ site.data.ui[page.lang].license }}</a> · <a href="https://github.com/giuseppe-macario/{{ include.project }}">{{ site.data.ui[page.lang].github }}</a>

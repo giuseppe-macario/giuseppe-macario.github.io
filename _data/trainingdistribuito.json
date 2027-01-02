@@ -1,0 +1,607 @@
+[
+ {
+  "name": "allreduce",
+  "members": [
+   {
+    "kind": "func",
+    "id": "media_gradienti",
+    "name": "media_gradienti",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "processo",
+    "name": "processo",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "porta_libera",
+    "name": "porta_libera",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "addestra_allreduce",
+    "name": "addestra_allreduce",
+    "members": []
+   }
+  ]
+ },
+ {
+  "name": "app",
+  "members": [
+   {
+    "kind": "var",
+    "id": "TIPI",
+    "name": "TIPI",
+    "members": []
+   },
+   {
+    "kind": "var",
+    "id": "ESEMPI",
+    "name": "ESEMPI",
+    "members": []
+   },
+   {
+    "kind": "var",
+    "id": "NOMI_COLONNE",
+    "name": "NOMI_COLONNE",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "carica_modello",
+    "name": "carica_modello",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "evidenzia",
+    "name": "evidenzia",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "scheda_modello",
+    "name": "scheda_modello",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "immagine",
+    "name": "immagine",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "tabella_html",
+    "name": "tabella_html",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "scheda_risultati",
+    "name": "scheda_risultati",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "docker",
+    "name": "docker",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "elenco_container",
+    "name": "elenco_container",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "punti_dal_log",
+    "name": "punti_dal_log",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "stato_addestramento",
+    "name": "stato_addestramento",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "stato_cluster",
+    "name": "stato_cluster",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "scheda_cluster",
+    "name": "scheda_cluster",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "pagina",
+    "name": "pagina",
+    "members": []
+   }
+  ]
+ },
+ {
+  "name": "checkpoint",
+  "members": [
+   {
+    "kind": "func",
+    "id": "salva",
+    "name": "salva",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "carica",
+    "name": "carica",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "worker_attivi",
+    "name": "worker_attivi",
+    "members": []
+   }
+  ]
+ },
+ {
+  "name": "config",
+  "members": [
+   {
+    "kind": "var",
+    "id": "EPOCHE",
+    "name": "EPOCHE",
+    "members": []
+   },
+   {
+    "kind": "var",
+    "id": "BATCH",
+    "name": "BATCH",
+    "members": []
+   },
+   {
+    "kind": "var",
+    "id": "LR",
+    "name": "LR",
+    "members": []
+   },
+   {
+    "kind": "var",
+    "id": "VALUTAZIONI_PER_EPOCA",
+    "name": "VALUTAZIONI_PER_EPOCA",
+    "members": []
+   },
+   {
+    "kind": "var",
+    "id": "PORTA",
+    "name": "PORTA",
+    "members": []
+   },
+   {
+    "kind": "var",
+    "id": "CHIAVE",
+    "name": "CHIAVE",
+    "members": []
+   }
+  ]
+ },
+ {
+  "name": "dati",
+  "members": [
+   {
+    "kind": "var",
+    "id": "URL",
+    "name": "URL",
+    "members": []
+   },
+   {
+    "kind": "var",
+    "id": "CARTELLA",
+    "name": "CARTELLA",
+    "members": []
+   },
+   {
+    "kind": "var",
+    "id": "PARTI",
+    "name": "PARTI",
+    "members": []
+   },
+   {
+    "kind": "var",
+    "id": "ETICHETTE",
+    "name": "ETICHETTE",
+    "members": []
+   },
+   {
+    "kind": "var",
+    "id": "PAD",
+    "name": "PAD",
+    "members": []
+   },
+   {
+    "kind": "var",
+    "id": "SCONOSCIUTA",
+    "name": "SCONOSCIUTA",
+    "members": []
+   },
+   {
+    "kind": "var",
+    "id": "IGNORA",
+    "name": "IGNORA",
+    "members": []
+   },
+   {
+    "kind": "var",
+    "id": "N_FORME",
+    "name": "N_FORME",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "scarica",
+    "name": "scarica",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "leggi",
+    "name": "leggi",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "forma",
+    "name": "forma",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "crea_vocabolario",
+    "name": "crea_vocabolario",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "codifica",
+    "name": "codifica",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "carica",
+    "name": "carica",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "mini_batch",
+    "name": "mini_batch",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "crea_shard",
+    "name": "crea_shard",
+    "members": []
+   }
+  ]
+ },
+ {
+  "name": "main",
+  "members": [
+   {
+    "kind": "var",
+    "id": "STRATEGIE",
+    "name": "STRATEGIE",
+    "members": []
+   },
+   {
+    "kind": "var",
+    "id": "COLONNE",
+    "name": "COLONNE",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "esegui",
+    "name": "esegui",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "confronto",
+    "name": "confronto",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "riga",
+    "name": "riga",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "media_dev",
+    "name": "media_dev",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "statistiche",
+    "name": "statistiche",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "stampa_e_salva",
+    "name": "stampa_e_salva",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "grafici_confronto",
+    "name": "grafici_confronto",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "curve",
+    "name": "curve",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "disegna",
+    "name": "disegna",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "salva_grafico",
+    "name": "salva_grafico",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "salva_modello",
+    "name": "salva_modello",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "salva_csv",
+    "name": "salva_csv",
+    "members": []
+   }
+  ]
+ },
+ {
+  "name": "metriche",
+  "members": [
+   {
+    "kind": "func",
+    "id": "entita",
+    "name": "entita",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "valuta",
+    "name": "valuta",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "valuta_modello",
+    "name": "valuta_modello",
+    "members": []
+   }
+  ]
+ },
+ {
+  "name": "misure",
+  "members": [
+   {
+    "kind": "class",
+    "id": "Cronometro",
+    "name": "Cronometro",
+    "members": [
+     {
+      "kind": "func",
+      "id": "Cronometro.__init__",
+      "name": "Cronometro"
+     },
+     {
+      "kind": "func",
+      "id": "Cronometro.riprendi_da",
+      "name": "riprendi_da"
+     },
+     {
+      "kind": "func",
+      "id": "Cronometro.controlla",
+      "name": "controlla"
+     },
+     {
+      "kind": "func",
+      "id": "Cronometro.valuta",
+      "name": "valuta"
+     },
+     {
+      "kind": "func",
+      "id": "Cronometro.concludi",
+      "name": "concludi"
+     }
+    ]
+   },
+   {
+    "kind": "func",
+    "id": "risultato",
+    "name": "risultato",
+    "members": []
+   }
+  ]
+ },
+ {
+  "name": "modello",
+  "members": [
+   {
+    "kind": "class",
+    "id": "BiLSTM",
+    "name": "BiLSTM",
+    "members": [
+     {
+      "kind": "func",
+      "id": "BiLSTM.__init__",
+      "name": "BiLSTM"
+     },
+     {
+      "kind": "func",
+      "id": "BiLSTM.forward",
+      "name": "forward"
+     }
+    ]
+   },
+   {
+    "kind": "func",
+    "id": "crea_modello",
+    "name": "crea_modello",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "prepara_batch",
+    "name": "prepara_batch",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "gradiente",
+    "name": "gradiente",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "righe_usate",
+    "name": "righe_usate",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "leggi_pesi",
+    "name": "leggi_pesi",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "scrivi_pesi",
+    "name": "scrivi_pesi",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "applica_gradiente",
+    "name": "applica_gradiente",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "predici",
+    "name": "predici",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "etichette_vere",
+    "name": "etichette_vere",
+    "members": []
+   }
+  ]
+ },
+ {
+  "name": "nodo_server",
+  "members": [
+   {
+    "kind": "func",
+    "id": "accetta_worker",
+    "name": "accetta_worker",
+    "members": []
+   }
+  ]
+ },
+ {
+  "name": "nodo_worker",
+  "members": [
+   {
+    "kind": "func",
+    "id": "collegati",
+    "name": "collegati",
+    "members": []
+   }
+  ]
+ },
+ {
+  "name": "parameter_server",
+  "members": [
+   {
+    "kind": "func",
+    "id": "ricevi",
+    "name": "ricevi",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "invia",
+    "name": "invia",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "prime_richieste",
+    "name": "prime_richieste",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "media_gradienti",
+    "name": "media_gradienti",
+    "members": []
+   },
+   {
+    "kind": "func",
+    "id": "parameter_server",
+    "name": "parameter_server",
+    "members": []
+   }
+  ]
+ },
+ {
+  "name": "ps_locale",
+  "members": [
+   {
+    "kind": "func",
+    "id": "addestra_ps",
+    "name": "addestra_ps",
+    "members": []
+   }
+  ]
+ },
+ {
+  "name": "worker",
+  "members": [
+   {
+    "kind": "func",
+    "id": "worker",
+    "name": "worker",
+    "members": []
+   }
+  ]
+ }
+]

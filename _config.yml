@@ -1,0 +1,64 @@
+# Impostazioni e dati comuni a tutte le lingue.
+# I testi di ogni lingua sono in index.md (inglese), it.md e es.md.
+# I progetti sono in _data/projects.yml.
+# I link ai profili sono in _data/profiles.yml.
+
+url: https://giuseppe-macario.github.io
+name: Giuseppe Macario
+email: macario@alum.mit.edu
+twitter: "@gius_macario"
+# Foto del profilo: l'avatar GitHub, senza parametro di dimensione
+photo: https://avatars.githubusercontent.com/u/141560720?v=4
+
+# Datore di lavoro, mostrato accanto al titolo con il suo logo.
+# logo e logo_dark sono il logo per il tema chiaro e per quello scuro
+# (Simple Icons; senza colore nell'indirizzo usa quello ufficiale del marchio, con il tema scuro è bianco).
+employer:
+  name: Maserati Panamá
+  url: https://www.maserati.com.pa
+  logo: https://cdn.simpleicons.org/maserati
+  logo_dark: https://cdn.simpleicons.org/maserati/ffffff
+
+# Statistiche delle visite con StatCounter. Per toglierle, eliminare queste tre righe.
+# Il codice è in _includes/statcounter.html; assets/stats.js decide quando contare la visita. Usa un cookie per riconoscere i visitatori di ritorno.
+statcounter:
+  project: 13384542
+  security: e158bdad
+
+# Lingue, nell'ordine in cui appaiono nel menu
+languages:
+  - { code: en, name: English, locale: en_US, path: / }
+  - { code: it, name: Italiano, locale: it_IT, path: /it/ }
+  - { code: es, name: Español, locale: es_ES, path: /es/ }
+
+# Impostazioni tecniche di Jekyll
+theme: null         # niente tema predefinito di GitHub: lo stile è in assets/
+kramdown:           # il Markdown resta com'è scritto:
+  auto_ids: false   # niente ancore automatiche nei titoli
+  smart_quotes: ["apos", "apos", "quot", "quot"]   # niente virgolette tipografiche
+
+# La sitemap contiene tutte le pagine HTML: per escluderne una, sitemap: false nel suo front matter
+plugins:
+  - jekyll-sitemap
+
+# Valori comuni alle pagine di documentazione, ricavati dalla cartella: nel front matter non servono.
+# Gli indirizzi di TrainingDistribuito (.html) sono quelli predefiniti di Jekyll.
+defaults:
+  - scope: { path: google7c69c64c316826b9.html }   # verifica di Google: non può avere un front matter
+    values: { sitemap: false }
+  - scope: { path: CodecLab }
+    values: { layout: codeclab, permalink: "/:path/:basename/" }
+  - scope: { path: CodecLab/en }
+    values: { lang: en }
+  - scope: { path: CodecLab/it }
+    values: { lang: it }
+  - scope: { path: CodecLab/es }
+    values: { lang: es }
+  - scope: { path: TrainingDistribuito }
+    values: { layout: trainingdistribuito }
+  - scope: { path: TrainingDistribuito/en }
+    values: { lang: en }
+  - scope: { path: TrainingDistribuito/it }
+    values: { lang: it }
+  - scope: { path: TrainingDistribuito/es }
+    values: { lang: es }

@@ -1,0 +1,26 @@
+{%- comment -%}
+L'indice di ricerca di TrainingDistribuito, ricavato dalle pagine della stessa cartella: [modulo, voce, "", testo in HTML].
+Ogni voce comincia con un titolo con l'ancora (<a id="...">), seguito dal link al codice e dalla firma: il testo è
+quello dopo la firma, fino al titolo successivo. La prima parte della pagina descrive il modulo e ha la voce vuota.
+{%- endcomment -%}
+{%- assign dir = page.dir | remove_first: "/" -%}
+[
+{%- for m in site.data.trainingdistribuito -%}
+{%- assign path = dir | append: m.name | append: ".md" -%}
+{%- assign p = site.pages | where: "path", path | first -%}
+{%- assign parts = p.content | markdownify | split: '<a id="' -%}
+{%- for part in parts -%}
+{%- if forloop.first -%}
+{%- assign id = "" -%}{%- assign text = part -%}
+{%- else -%}
+{%- assign id = part | split: '"' | first -%}
+{%- assign text = part | split: "</pre></div></div>" -%}
+{%- assign sig = text | first | append: "</pre></div></div>" -%}
+{%- assign text = part | remove_first: sig -%}
+{%- endif -%}
+{%- assign text = text | split: "<h2" | first | split: "<h3" | first | strip -%}
+{%- unless forloop.first and forloop.parentloop.first -%},{%- endunless -%}
+[{{ m.name | jsonify }},{{ id | jsonify }},"",{{ text | jsonify }}]
+{%- endfor -%}
+{%- endfor -%}
+]

@@ -1,0 +1,37 @@
+# Link ai profili, uno per blocco: name, url e icon (facoltativa).
+# Compaiono nei contatti, nello stesso ordine, e nei dati strutturati per i motori di ricerca.
+# Un profilo senza name finisce solo nei dati strutturati.
+# icon è l'indirizzo di un file SVG, anche del sito (/assets/nome.svg). Le icone vengono da Font Awesome
+# (fontawesome.com) e Simple Icons (simpleicons.org); il numero dopo @ è la versione.
+
+- name: GitHub
+  url: https://github.com/giuseppe-macario
+  icon: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7/svgs/brands/github.svg"
+
+- name: LinkedIn
+  url: https://it.linkedin.com/in/giuseppe-macario-a3a870319/
+  icon: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7/svgs/brands/linkedin.svg"
+
+- name: X
+  url: https://x.com/gius_macario
+  icon: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7/svgs/brands/x-twitter.svg"
+
+- name: Instagram
+  url: https://www.instagram.com/giuseppe.macario.81
+  icon: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7/svgs/brands/instagram.svg"
+
+- name: Threads
+  url: https://www.threads.com/@giuseppe.macario.81
+  icon: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7/svgs/brands/threads.svg"
+
+- name: FIDAL
+  url: https://www.fidal.it/atleta/Giuseppe-Macario/f6yRkpWnbGs%3D
+  icon: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7/svgs/solid/person-running.svg"
+
+- name: dblp
+  url: https://dblp.org/pid/375/2053
+  icon: "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/dblp.svg"
+
+- name: SoundCloud
+  url: https://soundcloud.com/giuseppe-macario
+  icon: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7/svgs/brands/soundcloud.svg"

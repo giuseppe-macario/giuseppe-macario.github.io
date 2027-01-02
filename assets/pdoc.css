@@ -1,0 +1,126 @@
+/* Documentazione di TrainingDistribuito: l'aspetto di pdoc, il generatore per Python (misure e colori del suo tema).
+   I colori chiari sono quelli di pdoc; quelli scuri si attivano con il tema scuro del sistema */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16181b);--text:light-dark(#212529,#e4e6e8);--muted:light-dark(#5f666c,#a9afb6);--link:light-dark(#396ebc,#7fb0ff);--link-hover:light-dark(#1659c5,#a6c8ff);--link-code:light-dark(#3660a5,#94bbff);--active:light-dark(#fff598,#4a4300);--accent:light-dark(#eee,#272a2f);--accent2:light-dark(#c1c1c1,#4b5057);--pre:light-dark(#f8f8f8,#1e2125);--input:light-dark(#767676,#8b9199);--hover:light-dark(#ffffff80,#ffffff14);--name:light-dark(#06b,#6cb6ff);--def:light-dark(#007d00,#74cf74);--decorator:light-dark(#8a12e0,#cda2ff);--literal:light-dark(#5f5f5f,#b4b8bd);--sidebar:clamp(12.5rem,28vw,22rem);--pad:clamp(.5rem,2vw,1.75rem)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:2rem}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif;overflow-wrap:break-word}
+a{color:var(--link);text-decoration:none}
+a:hover{color:var(--link-hover)}
+a code{color:var(--link-code)}
+/* Nel testo il codice con un link si distingue anche senza il colore */
+main :is(p,li,dd) a:has(code){text-decoration:underline}
+:focus-visible{outline:2px solid var(--name);outline-offset:1px}
+p,ul,ol,dl{margin:0 0 1rem}
+ul,ol{padding-left:2rem}
+.hidden{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;z-index:3}
+.skip:focus{left:8px;top:8px;padding:4px 12px;background:var(--bg)}
+#navigator{position:fixed;inset:0 auto 0 0;z-index:1;width:var(--sidebar);padding-left:var(--pad);overflow:auto;background:var(--accent);border-right:1px solid var(--accent2);box-shadow:0 0 20px rgba(50,50,50,.2) inset;overflow-wrap:anywhere;scrollbar-width:thin;scrollbar-color:var(--accent2) transparent}
+#menu{padding:var(--pad) 0}
+#navigator a{color:var(--text)}
+#navigator h2{margin:.3em 0;padding:.2em 0;font-size:min(2rem,1.325rem + .9vw);line-height:1.2}
+#navigator ul{margin:0;padding:0;list-style:none}
+#menu>ul{margin:0 0 1rem calc(0px - var(--pad))}
+#menu>ul a{display:block;padding:.2rem 0 .2rem var(--pad)}
+#menu>ul ul a{padding-left:calc(var(--pad) + 1.5rem)}
+#menu>ul a:hover{background:var(--hover)}
+.members .class::before{content:"class ";color:var(--muted)}
+.members .func::after{content:"()";color:var(--muted)}
+#navigator .button{display:inline-flex;align-items:center;gap:.4rem;margin-bottom:1rem;padding:calc(.5em - 1px) 1em;border:1px solid var(--muted);border-radius:2px;font-size:.75rem}
+#navigator .button:hover{border-color:var(--text)}
+input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--input);border-radius:2px}
+input::placeholder{color:var(--muted);opacity:1}
+#navigator input{display:block;width:calc(100% - var(--pad));padding:2px}
+#navigator footer{width:calc(100% - var(--pad));margin-top:1.5rem;padding-top:.5rem;border-top:1px solid var(--accent2);font-size:small}
+.lang{display:flex;flex-wrap:wrap;gap:0 1rem;margin-top:.5rem!important}
+.lang [aria-current]{font-weight:700}
+#nav-toggle{display:none}
+main,body>header{width:calc(54rem + var(--sidebar));max-width:100%;padding:3rem 2rem 3rem calc(var(--sidebar) + 3rem)}
+body>header{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;padding-top:3.75rem;padding-bottom:0}
+body>header img{display:block;max-width:200px;height:75px}
+body>header input{flex:1;min-width:60%;padding:2px .5rem;font-size:1.5rem}
+body>header+main{padding-top:1rem}
+h1,h2,h3,h4,h5{margin:.3em 0;padding:.2em 0;font-weight:300;line-height:1.2;overflow-wrap:anywhere}
+h1{margin-top:0;font-size:min(2.5rem,1.375rem + 1.5vw);font-weight:700}
+h2{font-size:min(2rem,1.325rem + .9vw)}
+h4{font-size:1.25rem;font-weight:500}
+h5{font-size:1.1rem;font-weight:500}
+body>header+main h1{font-weight:300;font-size:2.2rem}
+body>header+main h2{margin-top:2rem}
+body>header+main h1+p{font-size:1.15rem}
+code,pre{font-family:SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+code{overflow-wrap:anywhere;padding:.2em .4em;background:var(--accent);border-radius:6px;font-size:85%}
+pre{margin:0 0 1em;padding:.5rem;background:var(--pre);border:solid var(--accent2);border-width:1px 0;font-size:.875em;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{padding:0;background:none;font-size:inherit}
+.source{display:flex;justify-content:flex-end;margin:-.7rem .4rem -.2rem 0}
+.source a{flex:none;padding:0 .4rem;color:var(--muted);font-size:.75rem;line-height:1.5rem}
+.source a::before{content:"▶"/"";margin-right:.5rem;font-size:.6rem;vertical-align:1px}
+.source a:hover{color:var(--link-hover)}
+section{margin-bottom:1.5rem}
+.attr{display:flex;justify-content:space-between;gap:1rem;margin:.5rem 0;padding:.4rem .4rem .4rem 1rem;background:var(--accent)}
+.attr h2{min-width:0;margin:0;padding:0;font-size:1rem;font-weight:400;line-height:1.5;white-space:pre-wrap}
+/* Titoli dei risultati della ricerca: contrasto sufficiente sul grigio */
+.attr h2 a{color:var(--link-hover)}
+.docstring{margin-bottom:1.5rem;margin-left:clamp(0rem,5vw - 2rem,1rem)}
+.docstring>:last-child{margin-bottom:0}
+/* I colori del codice: le classi di Rouge */
+.nf,.nc{color:var(--name);font-weight:700}
+.k{color:var(--def)}
+.nd{color:var(--decorator)}
+.s,.s1,.s2,.sh,.mi,.mf,.kc{color:var(--literal)}
+/* Le voci di un modulo, come in pdoc. Nel Markdown sono un titolo con l'ancora, il link al codice e la firma:
+   il titolo ripete il nome che è nella firma, quindi a schermo diventa il «#» che appare a sinistra */
+main :is(h2,h3):has(>a[id]){position:relative;height:0;margin:1.5rem 0 0;padding:0}
+main .source+:has(>a[id]),main :has(>a[id])+p+*+:has(>a[id]){margin-top:.5rem}
+:is(h2,h3)>a[id]{position:absolute;top:0;left:-2rem;width:2rem;overflow:hidden;font-size:1.5rem;line-height:2.3rem;text-align:center;white-space:nowrap;opacity:0}
+:is(h2,h3)>a[id]::before{content:"#"/""}
+:is(h2,h3)>a[id] code{position:absolute;clip-path:inset(50%)}
+:is(h2,h3)>a[id]:is(:hover,:focus-visible,:target),:is(h2,h3):has(+p:hover,+p+*:hover)>a[id]{opacity:1}
+:is(h2,h3)>a[id]:target{outline:0}
+:is(h2,h3):has(>a[id])+p{float:right;margin:.4rem .4rem 0 1rem;font-size:.75rem;line-height:1.5rem}
+:is(h2,h3):has(>a[id])+p a{padding:0 .4rem;color:var(--muted)}
+:is(h2,h3):has(>a[id])+p a:hover{color:var(--link-hover)}
+:is(h2,h3):has(>a[id])+p a::before{content:"▶"/"";margin-right:.5rem;font-size:.6rem;vertical-align:1px}
+/* Il testo di ogni voce è rientrato; dopo un metodo (h3), fino alla funzione successiva, di più */
+main h2:has(>a[id])~*{margin-left:clamp(0rem,5vw - 2rem,1rem)}
+main h3:has(>a[id])~:not(h3:has(>a[id])~h2:has(>a[id]),h3:has(>a[id])~h2:has(>a[id])~*){margin-left:3rem}
+main h2:has(>a[id]),main h2:has(>a[id])+p+*{margin-left:0}
+main h2:has(>a[id])~h3:has(>a[id]),main h3:has(>a[id])+p+*{margin-left:2rem!important}
+/* La firma: il blocco di codice dopo il link */
+:is(h2,h3):has(>a[id])+p+*{margin-bottom:.5rem;padding:.4rem .4rem .4rem 1rem;background:var(--accent);border:0;font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif}
+:is(h2,h3):has(>a[id])+p+* :is(pre,code){margin:0;padding:0;background:none;border:0;font:inherit}
+:is(h2,h3):has(>a[id])+p+* .k{font-weight:700}
+:is(h2,h3):has(>a[id])+p+* code>.n:first-child{color:var(--name);font-weight:700}
+:is(h2,h3):has(>a[id])+p+* :is(.o,.o+*,.n:first-child+.o~*){color:var(--literal)}
+:is(h2,h3):has(>a[id]:target)+p+*{background:var(--active)}
+/* L'indice dei moduli: voci con descrizione (due paragrafi per punto), su due colonne */
+main ul:has(>li>p+p){display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.25rem;padding:0;list-style:none}
+main ul:has(>li>p+p)>li{display:contents}
+main li>p{margin:0}
+main li>p+p{color:var(--muted)}
+main li>p:first-child>a:has(code){text-decoration:none}
+main li>p:first-child>a>code{padding:0;background:none;color:inherit;font-size:1rem;line-height:1}
+table{display:block;width:max-content;max-width:100%;overflow:auto;margin-bottom:1rem;border-collapse:collapse}
+th,td{padding:6px 13px;border:1px solid var(--accent2)}
+@media (max-width:769px){
+#navigator{position:static;width:auto;padding:0}
+#menu{padding:1rem}
+#menu>ul{margin-left:-1rem}
+#menu>ul a{padding-left:1rem}
+#menu>ul ul a{padding-left:2.5rem}
+#navigator input,#navigator footer{width:100%}
+#navigator:has(#nav-toggle) .button{margin-right:4rem}
+#nav-toggle{position:absolute;top:1rem;right:1rem;z-index:2;display:block;width:50px;height:40px;padding:4px;background:var(--bg);border:1px solid var(--text);border-radius:2px;color:var(--text);cursor:pointer}
+html:not(.open) #navigator{background:none;border:0;box-shadow:none}
+html:not(.open) #menu{display:none}
+main,body>header{width:auto;padding:2rem 3vw}
+body>header{padding:4.5rem 3vw 0}
+main h1{padding-right:60px}
+:is(h2,h3)>a[id]{left:-3vw;width:3vw;font-size:.8rem}
+main ul:has(>li>p+p){grid-template-columns:1fr}
+main li>p+p{margin-bottom:.6rem}
+#nav-toggle svg{display:block;height:30px;margin:auto}
+#menu #search:not(:placeholder-shown)~*{display:none}
+}
+@media (scripting:none){#nav-toggle,input{display:none!important}html:not(.open) #menu{display:block}}
+@media print{#navigator,.skip,.source,body>header{display:none}main{padding:0;width:auto}}

@@ -1,0 +1,5 @@
+{% if site.statcounter -%}
+<script>var sc_project={{ site.statcounter.project }},sc_security={{ site.statcounter.security | jsonify }},sc_invisible=1;</script>
+<script src="/assets/stats.js" async></script>
+<noscript><img src="https://c.statcounter.com/{{ site.statcounter.project }}/0/{{ site.statcounter.security }}/1/" alt="" referrerpolicy="no-referrer-when-downgrade" style="position:absolute"></noscript>
+{% endif -%}
